@@ -2,7 +2,7 @@
 import { apps } from '../data/apps';
 import { brands, site } from '../data/site';
 import { getPosts } from '../lib/posts';
-import Chip from './Chip.astro';
+import Button from './Button.astro';
 import ColorPicker from './ColorPicker.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
@@ -58,8 +58,8 @@ const iconLink =
           <p class="mt-1 text-body-md text-on-surface-variant">We aim to reply within 5 business days.</p>
         </div>
         <p class="flex flex-wrap gap-2">
-          <Chip href="/contact/" icon="send" variant="filled">Contact support</Chip>
-          <Chip href="/refund-policy/">Refund policy</Chip>
+          <Button href="/contact/" icon="send" size="sm">Contact support</Button>
+          <Button href="/refund-policy/" variant="outlined" size="sm">Refund policy</Button>
         </p>
       </section>
     )

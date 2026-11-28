@@ -410,6 +410,83 @@
     background-color: color-mix(in srgb, currentColor 10%, transparent);
   }
 
+  /*
+   * M3 Expressive common button, medium size (56dp). Round at rest; on press
+   * the corners spring square-ish (the expressive shape morph). Hover lays a
+   * state layer of the content color over the container.
+   */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding-inline: 1.5rem;
+    border-radius: 1.75rem;
+    border: 1px solid transparent;
+    font-size: var(--text-title-md);
+    line-height: var(--text-title-md--line-height);
+    font-weight: 500;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition:
+      border-radius var(--duration-spring-fast) var(--ease-spring-fast),
+      background-color var(--duration-short4) var(--ease-effects),
+      box-shadow var(--duration-short4) var(--ease-effects),
+      color var(--duration-short4) var(--ease-effects);
+  }
+
+  .btn-filled {
+    --btn-bg: var(--color-primary);
+    background-color: var(--btn-bg);
+    color: var(--color-on-primary);
+  }
+
+  .btn-tonal {
+    --btn-bg: var(--color-secondary-container);
+    background-color: var(--btn-bg);
+    color: var(--color-on-secondary-container);
+  }
+
+  .btn-outlined {
+    --btn-bg: transparent;
+    border-color: var(--color-outline);
+    color: var(--color-on-surface);
+  }
+
+  .btn:focus-visible {
+    background-color: color-mix(in srgb, currentColor 10%, var(--btn-bg));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      background-color: color-mix(in srgb, currentColor 8%, var(--btn-bg));
+    }
+
+    .btn-filled:hover {
+      box-shadow: var(--shadow-level1);
+    }
+  }
+
+  .btn:active {
+    border-radius: 0.75rem;
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-press);
+  }
+
+  /* Small size (40dp), for actions inside cards. */
+  .btn-sm {
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+    border-radius: 1.25rem;
+    font-size: var(--text-label-lg);
+    line-height: var(--text-label-lg--line-height);
+  }
+
+  .btn-sm:active {
+    border-radius: 0.5rem;
+  }
+
   /* A button that reads as a link in running text (it opens the mail app). */
   .text-link {
     color: var(--color-primary);

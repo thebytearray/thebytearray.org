@@ -1,0 +1,39 @@
+---
+import type { IconName } from '../data/icons';
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  icon?: IconName;
+  /** Simple Icons path for a brand logo, shown before the label. */
+  brand?: string;
+  variant?: 'filled' | 'tonal' | 'outlined';
+  size?: 'md' | 'sm';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { href, icon, brand, variant = 'filled', size = 'md', class: className, ...rest } = Astro.props;
+const external = href.startsWith('http');
+const glyph = size === 'sm' ? 'size-[1.125rem] text-[1.125rem]' : 'size-5 text-[1.25rem]';
+---
+
+<!-- M3 Expressive common button, as a link (every action on the site navigates). -->
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class:list={['btn fill-on-hover', `btn-${variant}`, size === 'sm' && 'btn-sm', className]}
+  {...rest}
+>
+  {
+    brand ? (
+      <svg viewBox="0 0 24 24" class:list={['flex-none', glyph]} fill="currentColor" aria-hidden="true">
+        <path d={brand} />
+      </svg>
+    ) : (
+      icon && <Icon name={icon} class={glyph} />
+    )
+  }
+  <slot />
+</a>
