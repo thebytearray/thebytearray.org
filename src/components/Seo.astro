@@ -23,6 +23,8 @@ interface Props {
   /** Extra schema.org nodes for this page (an app, for example). */
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  /** The section an article belongs to (Blog or Guides); first crumb of its trail. */
+  section?: { name: string; href: string };
   /**
    * Append " · The Byte Array" to `title`. Turn off for pages whose title
    * already carries its own search keywords and would be truncated.
@@ -43,6 +45,7 @@ const {
   breadcrumbs = [],
   jsonLd = [],
   noindex = false,
+  section = { name: 'Blog', href: '/blog/' },
   titleSuffix = true,
 } = Astro.props;
 
@@ -54,8 +57,8 @@ const home = new URL('/', Astro.site).href;
 // The generated cards (/og/<id>.png) are always this size.
 const generatedCard = image.startsWith('/og/');
 // App pages and blog posts have a Markdown copy (src/pages/apps/[slug].md.ts,
-// src/pages/blog/[id].md.ts) that AI assistants can read without parsing HTML.
-const markdownCopy = !noindex && /^\/(apps|blog)\/[^/]+\/$/.test(Astro.url.pathname) && Astro.url.pathname.replace(/\/$/, '.md');
+// src/pages/blog/[id].md.ts and src/pages/guides/[id].md.ts) that AI assistants can read without parsing HTML.
+const markdownCopy = !noindex && /^\/(apps|blog|guides)\/[^/]+\/$/.test(Astro.url.pathname) && Astro.url.pathname.replace(/\/$/, '.md');
 
 const founder = team[0];
 const organization = {
@@ -91,7 +94,7 @@ const website = {
   publisher: { '@id': organization['@id'] },
 };
 
-const trail = type === 'article' ? [{ name: 'Blog', path: '/blog/' }, { name: title ?? '', path: Astro.url.pathname }] : breadcrumbs;
+const trail = type === 'article' ? [{ name: section.name, path: section.href }, { name: title ?? '', path: Astro.url.pathname }] : breadcrumbs;
 const breadcrumbList = trail.length > 0 && {
   '@type': 'BreadcrumbList',
   itemListElement: [{ name: 'Home', path: '/' }, ...trail].map(({ name, path }, i) => ({

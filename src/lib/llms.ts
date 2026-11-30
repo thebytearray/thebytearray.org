@@ -6,7 +6,7 @@ import { apps, type App } from '../data/apps';
 import { getDownload } from '../data/downloads';
 import { formatPrice, getPrices } from './prices';
 import { site, team } from '../data/site';
-import type { Post } from './posts';
+import { postPath, type Post } from './posts';
 
 const url = (path: string) => new URL(path, import.meta.env.SITE).href;
 
@@ -16,6 +16,7 @@ export const pages = [
   { title: 'Convertit vs Convertit Pro', path: '/apps/compare/', description: 'Feature by feature: what the free app does and what Pro adds.' },
   { title: 'Downloads', path: '/downloads/', description: 'Direct APK downloads with version, file size and SHA-256 checksum.' },
   { title: 'Open source', path: '/open-source/', description: 'Libraries, developer tools and apps published on GitHub.' },
+  { title: 'Guides', path: '/guides/', description: 'How our apps work, one setting at a time.' },
   { title: 'Blog', path: '/blog/', description: 'Product updates: releases, discontinued apps and privacy changes.' },
   { title: 'About', path: '/about/', description: 'Who runs The Byte Array, what it makes and how it works.' },
   { title: 'Contact', path: '/contact/', description: 'Support for the apps, feature requests and business enquiries.' },
@@ -94,7 +95,7 @@ export function postMarkdown(post: Post): string {
     `published: ${isoDate(date)}`,
     updated && `updated: ${isoDate(updated)}`,
     tags.length > 0 && `tags: ${JSON.stringify(tags)}`,
-    `url: ${url(`/blog/${post.id}/`)}`,
+    `url: ${url(postPath(post))}`,
     '---',
   ].filter(Boolean);
   return [...frontmatter, '', `# ${title}`, '', postBody(post), ''].join('\n');
@@ -112,7 +113,7 @@ function header(): string[] {
     `${site.name} is run by ${site.company.name}, a company registered in ${site.company.jurisdiction} (company number ${site.company.number}).`,
     ...(founder ? [`It was founded by ${founder.name} (${founder.github}).`] : []),
     '',
-    `Every app page and blog post also has a Markdown copy at the same address with \`.md\` in place of the trailing slash, for example ${url('/apps/convertit.md')}.`,
+    `Every app page, guide and blog post also has a Markdown copy at the same address with \`.md\` in place of the trailing slash, for example ${url('/apps/convertit.md')}.`,
     '',
   ];
 }
@@ -136,7 +137,7 @@ function keyFacts(): string[] {
 }
 
 /** The short index at /llms.txt. */
-export function llmsTxt(posts: Post[]): string {
+export function llmsTxt(posts: Post[], guides: Post[]): string {
   const live = apps.filter((app) => !app.discontinued);
   const ended = apps.filter((app) => app.discontinued);
   return [
@@ -150,22 +151,26 @@ export function llmsTxt(posts: Post[]): string {
     '',
     ...pages.map((page) => entry(page.title, page.path, page.description)),
     '',
+    '## Guides',
+    '',
+    ...guides.map((guide) => entry(guide.data.title, `${postPath(guide).slice(0, -1)}.md`, guide.data.description)),
+    '',
     '## Blog',
     '',
-    ...posts.map((post) => entry(post.data.title, `/blog/${post.id}.md`, post.data.description)),
+    ...posts.map((post) => entry(post.data.title, `${postPath(post).slice(0, -1)}.md`, post.data.description)),
     '',
     '## Optional',
     '',
     ...ended.map((app) => entry(app.name, `/apps/${app.slug}.md`, `${app.summary} ${appStatus(app)}`)),
     ...legalPages.map((page) => entry(page.title, page.path, page.description)),
-    entry('Full text', '/llms-full.txt', 'Every app page and blog post in one Markdown file.'),
+    entry('Full text', '/llms-full.txt', 'Every app page, guide and blog post in one Markdown file.'),
     entry('RSS feed', '/rss.xml', 'New blog posts.'),
     '',
   ].join('\n');
 }
 
 /** Everything in one file at /llms-full.txt. */
-export function llmsFullTxt(posts: Post[]): string {
+export function llmsFullTxt(posts: Post[], guides: Post[]): string {
   // Each app and post starts with an H1; push them under this file's H2 sections.
   const nest = (markdown: string) => markdown.replace(/^(#+) /gm, '##$1 ');
   const post = (item: Post) =>
@@ -173,7 +178,7 @@ export function llmsFullTxt(posts: Post[]): string {
       [
         `# ${item.data.title}`,
         '',
-        `Published ${isoDate(item.data.date)} by ${item.data.author}: ${url(`/blog/${item.id}/`)}`,
+        `Published ${isoDate(item.data.date)} by ${item.data.author}: ${url(postPath(item))}`,
         '',
         postBody(item),
         '',
@@ -185,6 +190,9 @@ export function llmsFullTxt(posts: Post[]): string {
     '## Apps',
     '',
     ...apps.map((app) => nest(appMarkdown(app))),
+    '## Guides',
+    '',
+    ...guides.map(post),
     '## Blog posts',
     '',
     ...posts.map(post),

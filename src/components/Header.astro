@@ -1,13 +1,14 @@
 ---
 import { contactLink, nav, site } from '../data/site';
-import { getPosts } from '../lib/posts';
+import { getGuides, getPosts } from '../lib/posts';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 // Don't send visitors to an empty blog: the link appears with the first post.
 const hasPosts = (await getPosts()).length > 0;
-const links = nav.filter(({ href }) => href !== '/blog/' || hasPosts);
+const hasGuides = (await getGuides()).length > 0;
+const links = nav.filter(({ href }) => (href !== '/blog/' || hasPosts) && (href !== '/guides/' || hasGuides));
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
 

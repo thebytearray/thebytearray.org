@@ -1,7 +1,7 @@
 ---
 import { apps } from '../data/apps';
 import { brands, site } from '../data/site';
-import { getPosts } from '../lib/posts';
+import { getGuides, getPosts } from '../lib/posts';
 import Button from './Button.astro';
 import ColorPicker from './ColorPicker.astro';
 import Icon from './Icon.astro';
@@ -11,6 +11,7 @@ const year = new Date().getFullYear();
 // The contact page already is the help; skip the band there.
 const showHelp = !Astro.url.pathname.startsWith('/contact');
 const hasPosts = (await getPosts()).length > 0;
+const hasGuides = (await getGuides()).length > 0;
 
 const columns = [
   {
@@ -26,6 +27,7 @@ const columns = [
     links: [
       { label: 'About', href: '/about/' },
       { label: 'Open source', href: '/open-source/' },
+      ...(hasGuides ? [{ label: 'Guides', href: '/guides/' }] : []),
       ...(hasPosts ? [{ label: 'Blog', href: '/blog/' }] : []),
       { label: 'Contact', href: '/contact/' },
     ],

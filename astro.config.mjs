@@ -46,21 +46,30 @@ const markdownTweaks = {
 
 // Last-modified dates for the sitemap, read from each post's frontmatter
 // (`updated`, falling back to `date`).
-const BLOG_DIR = new URL('./src/content/blog/', import.meta.url);
 const postDates = new Map(
-  readdirSync(BLOG_DIR)
+  ['blog', 'guides'].flatMap((section) => {
+    const dir = new URL(`./src/content/${section}/`, import.meta.url);
+    return readdirSync(dir)
     .filter((file) => file.endsWith('.md'))
     .flatMap((file) => {
-      const frontmatter = readFileSync(new URL(file, BLOG_DIR), 'utf8').split(/^---$/m)[1] ?? '';
+      const frontmatter = readFileSync(new URL(file, dir), 'utf8').split(/^---$/m)[1] ?? '';
       const field = (/** @type {string} */ name) => frontmatter.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'))?.[1];
       const date = new Date(field('updated') ?? field('date') ?? '');
-      return Number.isNaN(date.valueOf()) ? [] : [[`${SITE}/blog/${file.replace(/\.md$/, '')}/`, date]];
-    }),
+      return Number.isNaN(date.valueOf()) ? [] : [[`${SITE}/${section}/${file.replace(/\.md$/, '')}/`, date]];
+    });
+  }),
 );
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
+  // The guides used to live under /blog/. Static pages that forward to the new address.
+  redirects: Object.fromEntries(
+    ['convertit-pro-video-compressor-guide', 'convertit-pro-audio-converter-guide'].flatMap((id) => [
+      [`/blog/${id}`, `/guides/${id}/`],
+      [`/blog/${id}.md`, `/guides/${id}.md`],
+    ]),
+  ),
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/blog/tags/'),

@@ -383,8 +383,8 @@ export const apps: App[] = [
       },
     ],
     guides: [
-      { title: 'How the video compressor in Convertit Pro works', path: '/blog/convertit-pro-video-compressor-guide/' },
-      { title: 'How the audio converter in Convertit Pro works', path: '/blog/convertit-pro-audio-converter-guide/' },
+      { title: 'How the video compressor in Convertit Pro works', path: '/guides/convertit-pro-video-compressor-guide/' },
+      { title: 'How the audio converter in Convertit Pro works', path: '/guides/convertit-pro-audio-converter-guide/' },
     ],
     playStoreUrl: 'https://play.google.com/store/apps/details?id=org.thebytearray.convertit',
     packageId: 'org.thebytearray.convertit',

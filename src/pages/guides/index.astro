@@ -1,0 +1,24 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import PostRow from '../../components/PostRow.astro';
+import Base from '../../layouts/Base.astro';
+import { getGuides } from '../../lib/posts';
+
+const guides = await getGuides();
+---
+
+<Base
+  title="Guides"
+  description="Step-by-step guides to our apps: every setting explained, what it does and when to change it."
+>
+  <PageHeader title="Guides" lede="How our apps work, one setting at a time." />
+  <ul class="divide-y divide-outline-variant border-y border-outline-variant">
+    {
+      guides.map((guide) => (
+        <li class="py-1">
+          <PostRow post={guide} />
+        </li>
+      ))
+    }
+  </ul>
+</Base>

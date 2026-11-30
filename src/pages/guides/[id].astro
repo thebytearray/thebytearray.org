@@ -1,0 +1,16 @@
+---
+import PostPage from '../../components/PostPage.astro';
+import { getGuides } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.map((guide, i) => ({
+    params: { id: guide.id },
+    props: { post: guide, newer: guides[i - 1], older: guides[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+---
+
+<PostPage post={post} newer={newer} older={older} />

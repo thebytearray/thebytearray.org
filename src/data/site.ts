@@ -41,6 +41,7 @@ export const site = {
 
 export const nav = [
   { label: 'Apps', href: '/apps/' },
+  { label: 'Guides', href: '/guides/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'About', href: '/about/' },
 ];

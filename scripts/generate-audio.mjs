@@ -38,7 +38,8 @@ const PRONOUNCE = [
 ];
 
 const root = new URL('../', import.meta.url);
-const postsDir = new URL('src/content/blog/', root);
+// Blog posts and guides are narrated alike; IDs are unique across both.
+const postsDirs = ['blog', 'guides'].map((section) => new URL(`src/content/${section}/`, root));
 const audioDir = new URL('public/audio/blog/', root);
 const manifestFile = new URL('src/data/post-audio.json', root);
 
@@ -132,12 +133,14 @@ const only = args.find((arg) => !arg.startsWith('--'));
 
 // Post IDs as Astro's glob loader makes them: a frontmatter slug, or the
 // slugified file name.
-const posts = readdirSync(postsDir)
-  .filter((f) => f.endsWith('.md'))
-  .map((file) => {
-    const { data, body } = frontmatter(readFileSync(new URL(file, postsDir), 'utf8'));
-    return { id: data.slug || slug(file.slice(0, -3)), parts: blocks(data, body) };
-  });
+const posts = postsDirs.flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((file) => {
+      const { data, body } = frontmatter(readFileSync(new URL(file, dir), 'utf8'));
+      return { id: data.slug || slug(file.slice(0, -3)), parts: blocks(data, body) };
+    }),
+);
 
 const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')) : {};
 const hashOf = (parts) =>

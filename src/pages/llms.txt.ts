@@ -1,7 +1,8 @@
 import { llmsTxt } from '../lib/llms';
-import { getPosts } from '../lib/posts';
+import { getGuides, getPosts } from '../lib/posts';
 
 export async function GET() {
   const posts = (await getPosts()).filter((post) => !post.data.draft);
-  return new Response(llmsTxt(posts), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const guides = (await getGuides()).filter((guide) => !guide.data.draft);
+  return new Response(llmsTxt(posts, guides), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

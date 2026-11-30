@@ -1,11 +1,25 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Post = CollectionEntry<'blog'>;
+/** A blog post or a guide: both collections share one schema. */
+export type Post = CollectionEntry<'blog'> | CollectionEntry<'guides'>;
+
+/** Where a post lives: /blog/<id>/ or /guides/<id>/. */
+export function postPath(post: Post): `/${string}/` {
+  return `/${post.collection}/${post.id}/`;
+}
+
+const byNewest = (a: Post, b: Post) => b.data.date.valueOf() - a.data.date.valueOf();
 
 /** Published posts, newest first. Drafts are included in dev only. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('blog', ({ data }) => !(import.meta.env.PROD && data.draft));
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return posts.sort(byNewest);
+}
+
+/** Published guides, newest first. Drafts are included in dev only. */
+export async function getGuides(): Promise<Post[]> {
+  const guides = await getCollection('guides', ({ data }) => !(import.meta.env.PROD && data.draft));
+  return guides.sort(byNewest);
 }
 
 /** Tags with post counts, most used first. */

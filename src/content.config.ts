@@ -1,10 +1,8 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const blog = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
-  schema: ({ image }) =>
+const schema = ({ image }: SchemaContext) =>
     z.object({
       title: z.string(),
       date: z.coerce.date(),
@@ -17,7 +15,11 @@ const blog = defineCollection({
       draft: z.boolean().default(false),
       cover: image().optional(),
       coverAlt: z.string().optional(),
-    }),
-});
+    });
 
-export const collections = { blog };
+// Posts: product news and announcements, at /blog/.
+const blog = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/blog' }), schema });
+// Guides: how-to articles for the apps, at /guides/.
+const guides = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/guides' }), schema });
+
+export const collections = { blog, guides };

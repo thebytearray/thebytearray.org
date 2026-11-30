@@ -39,9 +39,17 @@ H.264 and H.265 always use your phone's built-in video encoder, so they're fast 
 
 Note: H.265 only shows if your phone has an H.265 encoder. Most phones from Android 10 onwards do.
 
+New to codecs? This video explains what a video codec is: [What is a video codec? (YouTube)](https://www.youtube.com/watch?v=GhWki9a7s18).
+
+Want to know how video compression works? This video explains it: [How video compression works (YouTube)](https://www.youtube.com/watch?v=qbGQBT2Vwvc).
+
+Choosing between H.264 and H.265? This one compares them: [H.265 (HEVC) vs H.264 (AVC) Compression: Explained! (YouTube)](https://www.youtube.com/watch?v=Fawcboio6g4).
+
 ## Output format
 
 This is the container the video is saved in: MP4, MKV, AVI, MOV, WebM, 3GP, FLV or WMV. If you're not sure, pick MP4.
+
+Not sure how a container differs from a codec? This video explains it: [What are codecs and containers? (AKIO TV, YouTube)](https://www.youtube.com/watch?v=BNs8_GmRmoQ).
 
 Not every container can hold every codec, so the app greys out the ones that won't work and tells you why:
 
@@ -99,6 +107,8 @@ Pick **Custom** and a panel opens with three rows.
 
 Note: because the box is landscape, a portrait video comes out narrower than you might expect. A 1080×1920 phone video at 720p becomes 406×720. Check **Output resolution** before you start, or use 1080p or Lossy Compression for portrait videos.
 
+If resolution and aspect ratio are confusing, this video explains both: [Resolution & aspect ratio explained (YouTube)](https://www.youtube.com/watch?v=OfkCRykZUOI).
+
 ### Lossy Compression (Faster)
 
 Pick this when you want to set the numbers yourself.
@@ -113,6 +123,8 @@ This mode uses a constant bitrate, so the file size is easy to predict: about th
 
 ## Audio
 
+Want to know how audio formats differ? This video explains them: [Explaining audio file formats (YouTube)](https://www.youtube.com/watch?v=BdF8PIJ1hIQ).
+
 - **Keep original**: copies the sound as it is, with no quality loss. If the format you picked can't hold the original sound (for example, AAC sound in a WebM file), it's compressed to 128 kbps instead (Opus for WebM, AAC for the rest).
 - **Compress to 128 kbps AAC**: the default. Good enough for nearly everything and saves a bit of space.
 - **Remove audio**: no sound at all. Useful for clips you'll add your own sound to later.
@@ -124,6 +136,8 @@ On by default. Keeps the title and other tags from the original file. Turn it of
 ## HDR
 
 These switches only show when one of your videos is HDR (for example, recorded with HDR on a recent phone).
+
+New to HDR? This video explains it: [What is HDR video? (YouTube)](https://www.youtube.com/watch?v=wthhc1s0Pig&t=91s).
 
 - **Preserve HDR** keeps HDR10 or HLG colour and 10-bit depth. It works with H.265 in MP4 on phones that support HDR encoding, with VP9, and with AV1. It's on by default. H.264 can't do 10-bit HDR, so with an HDR video the codec moves from H.264 to one that can, and H.264 is greyed out while this is on.
 - With **Preserve HDR** off, the video is converted to normal (SDR) colour. The app uses the phone's tone mapping when it has it. Without it, the picture can look a bit washed out.
