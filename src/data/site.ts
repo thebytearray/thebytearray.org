@@ -121,23 +121,3 @@ export const team: TeamMember[] = [
     github: 'https://github.com/Kazi-Shafin',
   },
 ];
-
-export const workAreas: { title: string; description: string; icon: IconName }[] = [
-  {
-    title: 'Developer tools',
-    description: "Command-line apps, build tools and utilities that take repetitive work off your hands.",
-    icon: 'code',
-  },
-  {
-    title: 'Libraries and packages',
-    description:
-      'Documented packages for common problems, in several programming languages, that you can reuse in your projects.',
-    icon: 'folder_code',
-  },
-  {
-    title: 'Applications',
-    description:
-      'Everyday apps that keep your data on your device, with short privacy policies you can read in minutes.',
-    icon: 'apps',
-  },
-];

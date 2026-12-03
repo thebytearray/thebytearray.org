@@ -1,10 +1,9 @@
 ---
 import Chip from '../components/Chip.astro';
-import FeatureList from '../components/FeatureList.astro';
 import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { apps } from '../data/apps';
-import { brands, site, team, workAreas } from '../data/site';
+import { brands, site, team } from '../data/site';
 import Base from '../layouts/Base.astro';
 
 const section = 'grid gap-x-10 gap-y-5 lg:grid-cols-[11rem_1fr]';
@@ -16,13 +15,13 @@ const iconLink =
 
 <Base
   title="About"
-  description="The Byte Array makes software that solves real problems without trading away your privacy: mobile apps, libraries and developer tools."
+  description="The Byte Array is a small software company that makes Convertit and Convertit Pro, Android apps that convert and compress media on your phone without uploading it."
   breadcrumbs={[{ name: 'About', path: '/about/' }]}
 >
   <div data-pagefind-body>
     <PageHeader
       title="About The Byte Array"
-      lede="We’re The Byte Array, a small software company. We make mobile apps, libraries and developer tools, and much of our code is open source."
+      lede="We’re a small software company registered in England and Wales. We make Android apps that work on your files without sending them anywhere, and we publish some of our code on GitHub."
     />
 
     <div class="flex flex-col gap-16 sm:gap-24">
@@ -30,19 +29,20 @@ const iconLink =
         <h2 id="data" class={sectionTitle}>Why we exist</h2>
         <div class="max-w-2xl space-y-4 text-body-lg text-pretty">
           <p>
-            We make software that solves real problems without trading away your privacy.
+            Most of what people do to their media on a phone (shrink a video to send it, pull the audio out of a clip, turn
+            a HEIC photo into a JPG) doesn’t need a server. We build apps that do that work on the phone itself, so your
+            files stay with you.
           </p>
           <p>
-            Our apps run on your device. They don’t include analytics, ads or tracking, and you don’t need an account
-            to use them. If an app needs the internet, it only connects to devices or servers you choose.
+            Our apps don’t include analytics, ads or tracking, and you don’t need an account to use them. When an app
+            does need a network, as OpenLoader and Hy2NG did, it only connects to the devices or servers you choose.
           </p>
           <p>
-            We share our code when it can help others, and we keep our policies short so you can read them quickly. Read
-            the full policies for{' '}
+            We keep our privacy policies short enough to read in a few minutes. Here they are for{' '}
             {
-              apps.filter((app) => app.privacyPath).map((app, i) => (
+              apps.filter((app) => app.privacyPath).map((app, i, arr) => (
                 <>
-                  {i > 0 && ' and '}
+                  {i > 0 && (i === arr.length - 1 ? ' and ' : ', ')}
                   <a href={app.privacyPath} class="text-link">{app.name}</a>
                 </>
               ))
@@ -53,7 +53,17 @@ const iconLink =
 
       <section aria-labelledby="what-we-build" class={section}>
         <h2 id="what-we-build" class={sectionTitle}>What we make</h2>
-        <FeatureList features={workAreas} columns={3} />
+        <div class="max-w-2xl space-y-4 text-body-lg text-pretty">
+          <p>
+            <a href="/apps/convertit/" class="text-link">Convertit</a> converts audio and video on Android and is free.{' '}
+            <a href="/apps/convertit-pro/" class="text-link">Convertit Pro</a> adds video compression that keeps HDR,
+            lossless audio, noise reduction and image conversion, for one payment.
+          </p>
+          <p class="text-on-surface-variant">
+            We also made OpenLoader, for installing APKs on your own devices, and Hy2NG, a Hysteria2 VPN client. Both
+            are discontinued, and you can still read about them on the <a href="/apps/" class="text-link">Apps page</a>.
+          </p>
+        </div>
       </section>
 
       <section aria-labelledby="license" class={section}>

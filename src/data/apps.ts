@@ -215,7 +215,7 @@ export const apps: App[] = [
     slug: 'convertit-pro',
     video: { id: 'MDA3KWgDElg', title: 'Convertit Pro promo video', uploadDate: '2026-10-24T12:46:49-07:00' },
     name: 'Convertit Pro',
-    tagline: 'Audio, video and image tools for Android. One purchase covers the tools listed below.',
+    tagline: 'Compress video, convert audio losslessly and fix images on Android, for one payment',
     summary: 'Audio, video and image tools for Android. Offline, no ads, pay once.',
     description:
       'Convertit Pro is the paid version of Convertit. One purchase unlocks the 14 tools listed under What it does on this page: audio, video and image conversion, video to GIF, video compression, video stabilization, noise reduction, an equalizer, volume leveling, a ringtone maker, EXIF cleaning for images and folders, metadata editing and media info. Future new tools may be separate and will be listed here before any charge. It runs offline and shows no ads.',

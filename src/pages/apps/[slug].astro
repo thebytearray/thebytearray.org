@@ -2,7 +2,6 @@
 import { Image, getImage } from 'astro:assets';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
-import Chip from '../../components/Chip.astro';
 import FeatureList from '../../components/FeatureList.astro';
 import PromoVideo from '../../components/PromoVideo.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
@@ -301,50 +300,6 @@ const sectionTitle = 'font-display text-headline-md';
             </p>
           )
         }
-      </div>
-    </section>
-
-    <section aria-labelledby="help" class="mt-14 grid gap-x-10 gap-y-5 sm:mt-20 lg:grid-cols-[11rem_1fr]">
-      <h2 id="help" class={sectionTitle}>Help and legal</h2>
-      <div>
-        <ul class="flex flex-wrap gap-2">
-          {
-            !app.discontinued && (
-              <li>
-                <Chip href="/contact/" icon="send" variant="filled">Contact support</Chip>
-              </li>
-            )
-          }
-          {app.privacyPath && (
-            <li>
-              <Chip href={app.privacyPath} icon="shield">Privacy policy</Chip>
-            </li>
-          )}
-          {app.termsPath && (
-            <li>
-              <Chip href={app.termsPath} icon="gavel">Terms of service</Chip>
-            </li>
-          )}
-          {app.paid && (
-            <li>
-              <Chip href="/refund-policy/">Refund policy</Chip>
-            </li>
-          )}
-          <li>
-            <Chip href="/legal/">All legal pages</Chip>
-          </li>
-        </ul>
-        <p class="mt-5 text-on-surface-variant">
-          Questions or feedback about {app.name}? Email{' '}
-          <button
-            type="button"
-            data-mailto={site.mail}
-            class="text-link -my-2.5 inline-flex min-h-11 items-center"
-          >
-            {site.emailDisplay}
-          </button>{' '}
-          (we aim to reply within 5 business days).
-        </p>
       </div>
     </section>
   </div>
