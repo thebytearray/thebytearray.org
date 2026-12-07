@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import AlternativeToBadge from '../../components/AlternativeToBadge.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
 import FeatureList from '../../components/FeatureList.astro';
@@ -185,6 +186,7 @@ const sectionTitle = 'font-display text-headline-md';
           )
         }
       </ul>
+      <AlternativeToBadge app={app} class="mt-6" />
       </div>
 
       <!-- The app's first screen, rising from the bottom edge of the panel. -->

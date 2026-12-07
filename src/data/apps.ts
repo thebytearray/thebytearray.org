@@ -81,6 +81,8 @@ export interface App {
   /** Blog posts that explain the app in depth. */
   guides?: { title: string; path: `/${string}/` }[];
   playStoreUrl: string;
+  /** The app's AlternativeTo listing, linked with their badge in the home and app page heroes. */
+  alternativeToUrl?: `https://alternativeto.net/${string}`;
   packageId: string;
   sourceUrl?: string;
   /** Points to a post explaining why this app's code is not public. */
@@ -112,6 +114,7 @@ export interface App {
 export const apps: App[] = [
   {
     slug: 'convertit',
+    alternativeToUrl: 'https://alternativeto.net/software/convertit/about/?utm_source=badge&utm_medium=referral',
     video: { id: 'y99jlwEYT5k', title: 'Convertit promo video', uploadDate: '2026-10-13T05:28:10-07:00' },
     name: 'Convertit',
     tagline: 'Offline audio and video converter for Android',
