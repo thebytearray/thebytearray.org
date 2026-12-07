@@ -16,5 +16,7 @@ const { tag, posts, tagged } = Astro.props;
 
 <!-- Tag pages repeat the blog list, so they stay out of search results. -->
 <Base title={`#${tag}`} description={`Posts tagged “${tag}” on The Byte Array blog.`} noindex>
-  <BlogIndex posts={tagged} allPosts={posts} activeTag={tag} />
+  <div class="mx-auto max-w-4xl">
+    <BlogIndex posts={tagged} allPosts={posts} activeTag={tag} />
+  </div>
 </Base>

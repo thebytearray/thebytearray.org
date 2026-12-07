@@ -17,7 +17,7 @@ const iconButton =
 ---
 
 <header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md">
-  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-8 sm:py-4">
+  <div class="mx-auto flex w-full max-w-6xl items-center gap-2 px-4 py-3 sm:px-8 sm:py-4 lg:gap-4">
     <a href="/" class="group flex items-center gap-3 rounded-full pr-2" aria-label={`${site.name}, home`}>
       <Logo class="size-9 transition-[scale] duration-(--duration-spring-fast) ease-spring-fast group-active:scale-95 group-active:duration-(--duration-press) group-active:ease-[var(--ease-press)] sm:size-10" />
       <!-- The narrowest phones only have room for the mark. -->
@@ -26,8 +26,7 @@ const iconButton =
       </span>
     </a>
 
-    <div class="flex items-center gap-1 sm:gap-2">
-      <nav aria-label="Main" class="max-md:hidden">
+    <nav aria-label="Main" class="max-md:hidden">
         <ul class="flex items-center gap-1 rounded-full bg-surface-container p-1">
           {
             links.map(({ label, href }) => (
@@ -35,7 +34,7 @@ const iconButton =
                 <a
                   href={href}
                   aria-current={isActive(href) ? 'page' : undefined}
-                  class="block rounded-[1.25rem] px-4 py-2 text-label-lg whitespace-nowrap text-on-surface-variant transition-expressive hover:rounded-md hover:bg-secondary-container hover:text-on-secondary-container active:scale-95 active:duration-(--duration-press) active:ease-[var(--ease-press)] aria-[current=page]:bg-primary aria-[current=page]:text-on-primary aria-[current=page]:hover:bg-primary aria-[current=page]:hover:text-on-primary"
+                  class="block rounded-[1.25rem] px-3 py-2 text-label-lg lg:px-4 whitespace-nowrap text-on-surface-variant transition-expressive hover:rounded-md hover:bg-secondary-container hover:text-on-secondary-container active:scale-95 active:duration-(--duration-press) active:ease-[var(--ease-press)] aria-[current=page]:bg-primary aria-[current=page]:text-on-primary aria-[current=page]:hover:bg-primary aria-[current=page]:hover:text-on-primary"
                 >
                   {label}
                 </a>
@@ -43,7 +42,9 @@ const iconButton =
             ))
           }
         </ul>
-      </nav>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-1 sm:gap-2">
       <a
         href={contactLink.href}
         aria-current={isActive(contactLink.href) ? 'page' : undefined}

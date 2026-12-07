@@ -10,5 +10,7 @@ const posts = await getPosts();
   title="Blog"
   description="Product updates and notes from The Byte Array: app releases, discontinuations, privacy changes and open-source work. No ads, no tracking. Straight to the point."
 >
-  <BlogIndex posts={posts} allPosts={posts} />
+  <div class="mx-auto max-w-4xl">
+    <BlogIndex posts={posts} allPosts={posts} />
+  </div>
 </Base>

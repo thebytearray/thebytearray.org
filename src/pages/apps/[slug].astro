@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import AlternativeToBadge from '../../components/AlternativeToBadge.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AppTabs from '../../components/AppTabs.astro';
 import Button from '../../components/Button.astro';
 import FeatureList from '../../components/FeatureList.astro';
 import PromoVideo from '../../components/PromoVideo.astro';
@@ -105,7 +105,13 @@ const faqLd = app.faqs && {
 
 // Secondary actions sit on the surface color so they read apart from the panel.
 const onPanel = { class: 'text-on-surface', style: '--btn-bg: var(--color-surface)' };
-const sectionTitle = 'font-display text-headline-md';
+const sectionTitle = 'text-center font-display text-headline-md text-balance';
+// Reading sections sit in one narrow column under a centred heading.
+const section = 'mx-auto mt-14 max-w-3xl sm:mt-20';
+const body = 'mt-5 sm:mt-6';
+// The features sit either side of a screen from the app on wide screens.
+const half = Math.ceil(app.features.length / 2);
+const featureShot = app.screenshots[1] ?? app.screenshots[0];
 ---
 
 <Base
@@ -121,10 +127,10 @@ const sectionTitle = 'font-display text-headline-md';
   titleSuffix={false}
 >
   <div class="pt-2 sm:pt-6" data-pagefind-body>
-    <Breadcrumbs items={[{ label: 'Apps', href: '/apps/' }, { label: app.name }]} />
+    <AppTabs current={app.slug} />
 
     <header
-      class="mt-4 grid overflow-clip rounded-xl-inc rounded-tl-md bg-primary-container p-6 text-on-primary-container sm:rounded-2xl sm:rounded-tl-md sm:p-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14 lg:rounded-3xl lg:rounded-tl-lg lg:p-14"
+      class="mt-6 grid overflow-clip rounded-xl-inc rounded-tl-md bg-primary-container p-6 text-on-primary-container sm:rounded-2xl sm:rounded-tl-md sm:p-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14 lg:rounded-3xl lg:rounded-tl-lg lg:p-14"
     >
       <div class="lg:self-center">
       <div class="flex items-center gap-4 sm:gap-6">
@@ -203,38 +209,49 @@ const sectionTitle = 'font-display text-headline-md';
 
     <section aria-labelledby="screenshots" class="mt-14 sm:mt-20">
       <h2 id="screenshots" class={sectionTitle}>Screenshots</h2>
-      <div class="mt-5 sm:mt-6">
+      <div class={body}>
         <ScreenshotGallery appName={app.name} screenshots={app.screenshots} />
       </div>
     </section>
 
-    <section aria-labelledby="features" class="mt-14 grid gap-x-10 gap-y-5 sm:mt-20 lg:grid-cols-[11rem_1fr]">
+    <section aria-labelledby="features" class="mt-14 sm:mt-20">
       <h2 id="features" class={sectionTitle}>What it does</h2>
-      <FeatureList features={app.features} />
+      <div class="mt-5 grid items-start gap-x-10 sm:mt-6 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_16rem_minmax(0,1fr)]">
+        <FeatureList features={app.features.slice(0, half)} columns={1} />
+        <Image
+          src={featureShot.src}
+          alt=""
+          widths={[256, 512]}
+          sizes="16rem"
+          loading="lazy"
+          class="sticky top-[calc(var(--header-height)+1rem)] w-full rounded-xl max-lg:hidden"
+        />
+        <FeatureList features={app.features.slice(half)} columns={1} />
+      </div>
     </section>
 
     {
       app.video && (
-        <section aria-labelledby="video" class="mt-14 grid gap-x-10 gap-y-5 sm:mt-20 lg:grid-cols-[11rem_1fr]">
+        <section aria-labelledby="video" class={section}>
           <h2 id="video" class={sectionTitle}>Watch</h2>
-          <div>
+          <div class={body}>
             <PromoVideo id={app.video.id} title={app.video.title} />
           </div>
         </section>
       )
     }
 
-    <section aria-labelledby="about" class="mt-14 grid gap-x-10 gap-y-5 sm:mt-20 lg:grid-cols-[11rem_1fr]">
+    <section aria-labelledby="about" class={section}>
       <h2 id="about" class={sectionTitle}>About</h2>
-      <p class="max-w-2xl text-body-lg text-pretty">{app.description}</p>
+      <p class="mt-5 text-body-lg text-pretty sm:mt-6">{app.description}</p>
     </section>
 
     {
       app.faqs && (
-        <section aria-labelledby="faq" class="mt-14 grid gap-x-10 gap-y-5 sm:mt-20 lg:grid-cols-[11rem_1fr]">
+        <section aria-labelledby="faq" class={section}>
           <h2 id="faq" class={sectionTitle}>Questions</h2>
-          <div>
-            <dl class="max-w-3xl divide-y divide-outline-variant border-y border-outline-variant">
+          <div class={body}>
+            <dl class="divide-y divide-outline-variant border-y border-outline-variant">
               {app.faqs.map(({ question, answer }) => (
                 <div class="py-5 sm:py-6">
                   <dt class="font-display text-title-lg leading-tight">{question}</dt>
@@ -261,9 +278,9 @@ const sectionTitle = 'font-display text-headline-md';
 
     {
       app.sourcePost && (
-        <section aria-labelledby="source" class="mt-14 grid gap-x-10 gap-y-5 sm:mt-20 lg:grid-cols-[11rem_1fr]">
+        <section aria-labelledby="source" class={section}>
           <h2 id="source" class={sectionTitle}>Open source</h2>
-          <p class="max-w-2xl text-body-lg text-pretty text-on-surface-variant">
+          <p class="mt-5 text-center text-body-lg text-pretty text-on-surface-variant">
             {app.name} is not open source right now.{' '}
             <a href={app.sourcePost} class="rounded-sm text-primary underline decoration-1 underline-offset-4 hover:decoration-2">
               We wrote about why.
@@ -273,9 +290,9 @@ const sectionTitle = 'font-display text-headline-md';
       )
     }
 
-    <section aria-labelledby="details" class="mt-14 grid gap-x-10 gap-y-5 sm:mt-20 lg:grid-cols-[11rem_1fr]">
+    <section aria-labelledby="details" class={section}>
       <h2 id="details" class={sectionTitle}>Details</h2>
-      <div>
+      <div class={body}>
         <dl class="divide-y divide-outline-variant border-y border-outline-variant">
           {
             details.map(({ term, description, code, href }) => (
@@ -304,5 +321,13 @@ const sectionTitle = 'font-display text-headline-md';
         }
       </div>
     </section>
+
+    {
+      !app.discontinued && (
+        <p class="mt-14 flex justify-center sm:mt-20">
+          <Button href={app.playStoreUrl} brand={brands.googlePlay}>Get it on Google Play</Button>
+        </p>
+      )
+    }
   </div>
 </Base>

@@ -31,12 +31,12 @@ for (const post of posts) {
 
 <div
   class:list={[
-    'mb-8 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 sm:mb-12',
+    'mb-8 flex flex-wrap items-start justify-center gap-2 sm:mb-12',
     allPosts.length === 0 && 'hidden',
   ]}
 >
 <nav aria-label="Filter by tag">
-  <ul class="flex flex-wrap gap-2">
+  <ul class="flex flex-wrap justify-center gap-2">
     <li>
       <Chip href="/blog/" variant={activeTag ? 'outlined' : 'filled'} aria-current={activeTag ? undefined : 'page'}>
         All
@@ -68,7 +68,7 @@ for (const post of posts) {
 <div class="flex flex-col gap-10 sm:gap-12">
   {
     [...years].map(([year, yearPosts]) => (
-      <section aria-labelledby={`y${year}`} class="grid gap-x-10 gap-y-3 lg:grid-cols-[11rem_1fr]">
+      <section aria-labelledby={`y${year}`} class="flex flex-col gap-3">
         <h2 id={`y${year}`} class="font-display text-headline-md text-on-surface-variant">
           {year}
         </h2>
