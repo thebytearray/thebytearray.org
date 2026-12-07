@@ -5,7 +5,7 @@ import { site } from '../data/site';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Base from '../layouts/Base.astro';
 
-const lastUpdated = new Date('2026-11-19T00:00:00Z');
+const lastUpdated = new Date('2026-12-07T09:00:00Z');
 const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',
@@ -96,6 +96,21 @@ const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
           This website is open source under{' '}
           <a href={site.repo} target="_blank" rel="noopener" class="text-link">{site.license.name}</a>.
           Downloads list version, size and SHA-256 so you can verify what you install.
+        </p>
+      </section>
+
+      <section>
+        <h2>Your data</h2>
+        <p>
+          We use our own copy of Matomo to see which pages are read, how people find us and what they
+          download, so we can improve this website. It records pages viewed, referrer, download and
+          outbound link clicks, country, and browser and device details. It sets no cookies, never
+          stores your IP address, and you can switch it off. If you
+          email us, we use your message only to handle your request. The{' '}
+          <a href="/privacy/" class="text-link">site privacy policy</a> gives the full detail,
+          including what Cloudflare and other services receive. Our apps have their own{' '}
+          <a href="/legal/" class="text-link">privacy policies</a>, and these website statistics do
+          not apply inside them.
         </p>
       </section>
 

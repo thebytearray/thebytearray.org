@@ -5,7 +5,7 @@ import { site } from '../data/site';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Base from '../layouts/Base.astro';
 
-const lastUpdated = new Date('2026-11-04T21:24:40Z');
+const lastUpdated = new Date('2026-12-07T09:00:00Z');
 const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',
@@ -19,7 +19,7 @@ const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
 
 <Base
   title="Site privacy"
-  description="How thebytearray.org handles your data: no cookies, no analytics, no accounts. Theme choice stays in your browser, emails only if you contact us."
+  description="What thebytearray.org collects: self-hosted visit statistics without stored IP addresses, emails you send us, and what other services receive."
   breadcrumbs={[
     { name: 'Legal', path: '/legal/' },
     { name: 'Site privacy', path: '/privacy/' },
@@ -49,11 +49,54 @@ const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
       </section>
 
       <section>
-        <h2>What we collect on this site</h2>
+        <h2>The short version</h2>
+        <ul>
+          <li>You can read this site without an account, and we show no ads.</li>
+          <li>We use our own copy of Matomo to count visits, without cookies.</li>
+          <li>Our statistics and our web server never store your IP address.</li>
+          <li>We do not sell your data or use it for advertising.</li>
+          <li>If you email us, we keep your message only as long as we need it.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="analytics">Visit statistics</h2>
         <p>
-          Nothing directly. There are no cookies, no analytics scripts, no accounts and no contact-form
-          server. The contact form opens your own email app, and the message never passes through
-          our server.
+          We use Matomo to see which pages are read, how people find us and what they download, so we
+          can improve the site. It runs on a server we manage, so the data is not sent to an analytics
+          company. For each visit it records:
+        </p>
+        <ul>
+          <li>the pages you view, their titles and addresses, when you viewed them and for how long;</li>
+          <li>the site or page that referred you, and any campaign tags in the address;</li>
+          <li>clicks on downloads and on links to other sites;</li>
+          <li>your country, browser language and local time;</li>
+          <li>
+            your browser, operating system, device type and model, screen size and which browser
+            plugins are available;
+          </li>
+          <li>how quickly the page loaded.</li>
+        </ul>
+        <p>
+          It does not record your name, email address, anything you type into a form or your precise
+          location, and it sets no cookies. Your IP address is used for a moment to work out your
+          country and is never stored. To group the pages of one visit, Matomo makes a scrambled code
+          from your IP address and browser details. The code changes every day, so we do not follow you
+          from one day to the next.
+        </p>
+        <p>
+          Records of single visits are deleted after 35 days, and from backups within a further 14
+          days. Only totals, such as page views per month, are kept longer. Our lawful basis is our
+          legitimate interest in understanding how the site is used.
+        </p>
+        <p>
+          You can object at any time with the switch below. We also skip browsers that send Do Not
+          Track or Global Privacy Control.
+        </p>
+        <p>
+          <button type="button" data-analytics-opt-out class="text-link">
+            Don’t count my visits in this browser
+          </button>
         </p>
       </section>
 
@@ -61,7 +104,7 @@ const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
         <h2>Stored only in your browser</h2>
         <p>
           A few small preferences are saved in your own browser and never sent to us: your theme
-          (light/dark), accent colour and audio playback speed in localStorage, and a short-lived
+          (light/dark), accent colour, audio playback speed and your statistics opt-out in localStorage, and a short-lived
           cache of our public GitHub repository list in sessionStorage so the Open source page does
           not re-fetch on every visit. Clearing site data removes them.
         </p>
@@ -86,8 +129,13 @@ const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
           The site is static files served by nginx behind Cloudflare, our hosting and security
           provider, which acts on our instructions and may briefly process your IP address to deliver
           and protect the site. This can involve servers outside the UK under appropriate safeguards.
-          Server logs are kept briefly for security and debugging only. We run no analytics, no
-          tracking pixels and no advertising on these pages.
+          Our web server keeps no access or error logs for this site. The server is rented from a
+          hosting provider, which may be outside the UK.
+        </p>
+        <p>
+          To tell people apart from bots, Cloudflare runs a short script on our pages and may set a
+          security cookie (such as <code>cf_clearance</code>). It may also ask your browser to report
+          failed connections to Cloudflare. We do not use either to track you.
         </p>
       </section>
 
@@ -101,6 +149,7 @@ const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
           <li>App pages with a video show its thumbnail from YouTube (Google).</li>
           <li>The Open source page lists our repositories using GitHub's public API.</li>
           <li>The About page and blog posts show profile photos from GitHub.</li>
+          <li>The home page and the Convertit page show a badge from AlternativeTo.</li>
         </ul>
         <p>
           A video only starts loading from youtube-nocookie.com once you click play. Clicking any link
@@ -113,8 +162,10 @@ const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
       <section>
         <h2>Your rights</h2>
         <p>
-          Under UK GDPR you may ask for access to, correction or deletion of emails you sent us, and
-          you may object to or ask us to restrict our handling of them. Use our{' '}
+          Under UK GDPR you may ask for access to, correction or deletion of your personal data, and
+          you may object to or ask us to restrict our handling of it. Visit statistics carry no name
+          or email address, so we usually cannot tell which records are yours; the opt-out above stops
+          new ones. Use our{' '}
           <a href="/contact/" class="text-link">contact form</a> or email us at{' '}
           <button type="button" data-mailto={site.mail} class="text-link">{site.emailDisplay}</button>.
         </p>
@@ -136,16 +187,35 @@ const lastUpdatedDisplay = new Intl.DateTimeFormat('en-GB', {
 
       <section>
         <h2>Changes</h2>
-        <p>
-          4 November 2026: added the content loaded from YouTube and GitHub, the lawful basis and
-          retention for emails, our processors, and your complaint and objection/restriction rights.
-          These only add disclosures and rights, so they take effect immediately.
-        </p>
-        <p>
-          If we make a material change in future, we update the date above and note it here at least
-          7 days before it takes effect.
-        </p>
+        <p>If this policy changes, we update this page and the date above.</p>
       </section>
     </article>
   </div>
 </Base>
+
+<script>
+  // The switch for the opt-out that components/Analytics.astro reads.
+  const key = 'analytics-opt-out';
+  const label = (off: boolean) =>
+    off ? 'Your visits are not counted. Count them again' : 'Don’t count my visits in this browser';
+
+  document.addEventListener('astro:page-load', () => {
+    const button = document.querySelector<HTMLButtonElement>('[data-analytics-opt-out]');
+    if (!button) return;
+    const show = (off: boolean) => {
+      button.textContent = label(off);
+    };
+    try {
+      show(localStorage.getItem(key) === '1');
+      button.addEventListener('click', () => {
+        const off = localStorage.getItem(key) !== '1';
+        if (off) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+        show(off);
+      });
+    } catch {
+      button.textContent = 'Your browser blocks site storage, so use Do Not Track instead';
+      button.disabled = true;
+    }
+  });
+</script>

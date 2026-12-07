@@ -1,0 +1,56 @@
+---
+/*
+  Self-hosted Matomo: no cookies, no stored IP addresses. nginx forwards only
+  the tracker and its script from /_stats/ to Matomo; the dashboard is not
+  public. The opt-out switch is on the privacy page.
+*/
+---
+
+<script is:inline>
+  (() => {
+    // Production only, so local and preview builds are never counted.
+    if (location.hostname !== 'thebytearray.org') return;
+
+    const optedOut = () => {
+      if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return true;
+      try {
+        return localStorage.getItem('analytics-opt-out') === '1';
+      } catch {
+        return false;
+      }
+    };
+
+    // Matomo replaces window._paq once it loads, so look it up on every call.
+    const send = (command) => window._paq.push(command);
+    let loaded = false;
+    let trackedBody;
+    let previousUrl = document.referrer;
+
+    // Fires on the first load and after every view transition.
+    document.addEventListener('astro:page-load', () => {
+      if (optedOut()) return;
+      if (!loaded) {
+        loaded = true;
+        window._paq = window._paq || [];
+        send(['disableCookies']);
+        send(['setTrackerUrl', '/_stats/matomo.php']);
+        send(['setSiteId', '1']);
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = '/_stats/matomo.js';
+        document.head.append(script);
+      }
+      send(['setReferrerUrl', previousUrl]);
+      send(['setCustomUrl', location.href]);
+      send(['setDocumentTitle', document.title]);
+      send(['trackPageView']);
+      // Outbound and download clicks. A view transition brings a new <body>,
+      // which needs its own listener.
+      if (document.body !== trackedBody) {
+        send(trackedBody ? ['addListener', document.body] : ['enableLinkTracking']);
+        trackedBody = document.body;
+      }
+      previousUrl = location.href;
+    });
+  })();
+</script>
