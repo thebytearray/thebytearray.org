@@ -1,5 +1,5 @@
 ---
-import { shapes, type ShapeKind } from '../lib/shape';
+import { shapePath, type ShapeKind } from '../lib/shape';
 
 interface Props {
   /** Which Material 3 Expressive shape to draw (see lib/shape.ts). */
@@ -14,9 +14,8 @@ interface Props {
 
 const { kind = 'cookie', lobes, depth, morphTo, class: className } = Astro.props;
 
-const path = (k: ShapeKind, n?: number, d?: number) => (shapes[k] as (n?: number, d?: number) => string)(n, d);
-const d = path(kind, lobes, depth);
-const style = morphTo ? `--d: path('${d}'); --d-morph: path('${path(morphTo)}')` : undefined;
+const d = shapePath(kind, lobes, depth);
+const style = morphTo ? `--d: path('${d}'); --d-morph: path('${shapePath(morphTo)}')` : undefined;
 ---
 
 <svg viewBox="0 0 100 100" class:list={['shape pointer-events-none', className]} aria-hidden="true" focusable="false">

@@ -36,7 +36,7 @@ const helpers = [
 const byApp = [...listed.filter((a) => !a.discontinued), ...helpers, ...listed.filter((a) => a.discontinued)];
 
 const linkClass =
-  'flex min-h-12 items-center justify-between gap-3 rounded-lg px-4 text-body-lg transition-expressive hover:bg-secondary-container hover:text-on-secondary-container';
+  'flex min-h-14 items-center justify-between gap-3 rounded-lg px-4 text-title-md transition-expressive hover:rounded-xl hover:bg-secondary-container hover:text-on-secondary-container';
 ---
 
 <Base
@@ -44,21 +44,25 @@ const linkClass =
   description="Privacy policies, terms of service and the refund policy for The Byte Array's website and each of our apps."
   breadcrumbs={[{ name: 'Legal', path: '/legal/' }]}
 >
-  <div class="mx-auto max-w-4xl">
+  <div>
     <div data-pagefind-body>
       <PageHeader
         title="Legal"
         lede="Our privacy policies, terms and refund policy. Each app has its own privacy policy."
+        icon="gavel"
+        shape="pentagon"
+        morphTo="cookie"
+        tone="secondary"
       />
 
-      <div class="grid gap-10 md:grid-cols-2 md:gap-12">
+      <div class="grid gap-10 md:grid-cols-2 md:gap-12 lg:px-6">
         <section aria-labelledby="site-wide">
-          <h2 id="site-wide" class="font-display text-headline-sm">This website and purchases</h2>
-          <ul class="mt-4 rounded-xl bg-surface-container p-2">
+          <h2 id="site-wide" class="font-display text-headline-lg font-bold">This website and purchases</h2>
+          <ul class="seg mt-5 max-sm:-mx-2">
             {
               siteWide.map(({ label, href }) => (
                 <li>
-                  <a href={href} class={linkClass}>{label}</a>
+                  <a href={href} class="flex min-h-16 items-center px-6 text-title-md">{label}</a>
                 </li>
               ))
             }
@@ -66,11 +70,11 @@ const linkClass =
         </section>
 
         <section aria-labelledby="by-app">
-          <h2 id="by-app" class="font-display text-headline-sm">By app</h2>
+          <h2 id="by-app" class="font-display text-headline-lg font-bold">By app</h2>
           <div class="mt-4 flex flex-col gap-4">
             {
               byApp.map(({ name, discontinued, links }) => (
-                <div class="rounded-xl bg-surface-container p-2">
+                <div class="panel p-2 max-sm:-mx-2" style="border-radius: var(--radius-xl)">
                   <h3 class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 pt-3 pb-1 font-display text-title-lg">
                     {name}
                     {discontinued && (

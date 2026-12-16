@@ -22,11 +22,11 @@ const step =
     data-strip
     aria-label={`${appName} screenshots`}
     tabindex="0"
-    class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:gap-4 sm:px-8 lg:mx-0 lg:px-0 relative"
+    class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:gap-3 sm:px-6 lg:mx-0 lg:px-0 relative"
   >
     {
       screenshots.map(({ src, alt }, i) => (
-        <li class="w-[46%] flex-none snap-center sm:w-52">
+        <li class="w-[68%] flex-none snap-center sm:w-72">
           <button
             type="button"
             data-shot={i}
@@ -37,11 +37,11 @@ const step =
             <Image
               src={src}
               alt={alt}
-              widths={[240, 360, 540]}
-              sizes="(min-width: 40rem) 13rem, 46vw"
+              widths={[300, 576, 864]}
+              sizes="(min-width: 40rem) 18rem, 68vw"
               loading={i < 3 ? 'eager' : 'lazy'}
               style={`aspect-ratio: ${src.width} / ${src.height}`}
-              class="w-full rounded-xl bg-surface-container object-cover transition-expressive group-hover:-translate-y-1 group-hover:rounded-2xl sm:rounded-xl-inc"
+              class="w-full rounded-xl bg-surface-container object-cover transition-expressive group-hover:rounded-2xl sm:rounded-xl-inc"
             />
           </button>
         </li>
@@ -49,8 +49,8 @@ const step =
     }
   </ul>
 
-  <div data-controls class="mt-2 hidden items-center justify-between">
-    <div data-dots class="flex items-center" role="group" aria-label="Choose screenshot">
+  <div data-controls class="mt-4 hidden items-center justify-between">
+    <div data-dots class="flex min-w-0 items-center" role="group" aria-label="Choose screenshot">
       {
         screenshots.map((_, i) => (
           <button
@@ -58,7 +58,7 @@ const step =
             data-dot={i}
             aria-label={`Go to screenshot ${i + 1}`}
             aria-current={i === 0 ? 'true' : 'false'}
-            class="grid h-11 w-7 cursor-pointer place-items-center"
+            class="grid h-11 w-7 min-w-0 cursor-pointer place-items-center"
           >
             <span
               class:list={[
@@ -70,7 +70,7 @@ const step =
         ))
       }
     </div>
-    <div class="flex gap-2">
+    <div class="flex shrink-0 gap-2">
       <button type="button" data-prev aria-label="Previous screenshots" class={step}>
         <Icon name="chevron_left" class="text-[1.5rem]" />
       </button>

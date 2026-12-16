@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Shape from './Shape.astro';
 
 interface Props {
   /** YouTube video ID. */
@@ -18,7 +19,7 @@ const { id, title } = Astro.props;
 <div
   data-video={id}
   data-title={title}
-  class="relative aspect-video w-full overflow-hidden rounded-xl bg-surface-container-highest sm:rounded-xl-inc"
+  class="relative aspect-video w-full overflow-hidden rounded-(--radius-panel) bg-surface-container-highest"
 >
   <button
     type="button"
@@ -27,7 +28,7 @@ const { id, title } = Astro.props;
     class="group absolute inset-0 block size-full cursor-pointer"
   >
     <img
-      src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+      src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
       alt=""
       loading="lazy"
       decoding="async"
@@ -35,9 +36,10 @@ const { id, title } = Astro.props;
     />
     <span class="absolute inset-0 grid place-items-center bg-black/20 transition-colors group-hover:bg-black/10">
       <span
-        class="grid size-16 place-items-center rounded-full bg-primary text-on-primary transition-transform duration-(--duration-press) ease-[var(--ease-press)] group-active:scale-95 sm:size-20"
+        class="relative grid size-24 place-items-center text-on-primary transition-expressive group-active:scale-95 sm:size-36"
       >
-        <Icon name="play_arrow" class="text-[2.25rem] sm:text-[2.75rem]" />
+        <Shape lobes={9} depth={0.07} morphTo="clover" class="absolute inset-0 text-primary" />
+        <Icon name="play_arrow" class="relative text-[3rem] [--icon-fill:1] sm:text-[4.5rem]" />
       </span>
     </span>
   </button>

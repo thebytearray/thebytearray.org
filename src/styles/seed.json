@@ -5,5 +5,11 @@
     "Kotlin": "#7F52FF",
     "Go": "#00ADD8",
     "Swift": "#F05138"
+  },
+  "apps": {
+    "convertit": "#A5DC6B",
+    "convertit-pro": "#FFC04A",
+    "openloader": "#6DC1C7",
+    "hy2ng": "#B9C0CC"
   }
 }

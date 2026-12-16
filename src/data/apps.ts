@@ -5,7 +5,6 @@ import convertitProCompressVideo from '../assets/apps/convertit-pro/compress-vid
 import convertitProCompressCustom from '../assets/apps/convertit-pro/compress-custom.png';
 import convertitProConvertAudioFlac from '../assets/apps/convertit-pro/convert-audio-flac.png';
 import convertitProConvertImage from '../assets/apps/convertit-pro/convert-image.png';
-import convertitProFeatureGraphic from '../assets/apps/convertit-pro/feature-graphic.png';
 import convertitProIcon from '../assets/apps/convertit-pro/icon.png';
 import convertitProMediaInfo from '../assets/apps/convertit-pro/media-info.png';
 import convertitProReduceNoise from '../assets/apps/convertit-pro/reduce-noise.png';
@@ -58,13 +57,6 @@ export interface App {
   icon: ImageMetadata;
   /** The icon's path from the project root, for the generated social card. */
   iconFile: string;
-  /**
-   * The store feature graphic. The app marked `featured` uses it as the
-   * banner on the home and Apps pages instead of a card.
-   */
-  featureGraphic?: Screenshot;
-  /** The featured app: it gets the banner on the home and Apps pages. */
-  featured?: boolean;
   screenshots: Screenshot[];
   /** Promo video on YouTube. `id` is the video ID from its URL. */
   video?: { id: string; title: string; uploadDate?: string };
@@ -224,19 +216,14 @@ export const apps: App[] = [
       'Convertit Pro is the paid version of Convertit. One purchase unlocks the 14 tools listed under What it does on this page: audio, video and image conversion, video to GIF, video compression, video stabilization, noise reduction, an equalizer, volume leveling, a ringtone maker, EXIF cleaning for images and folders, metadata editing and media info. Future new tools may be separate and will be listed here before any charge. It runs offline and shows no ads.',
     icon: convertitProIcon,
     iconFile: 'src/assets/apps/convertit-pro/icon.png',
-    featured: true,
-    featureGraphic: {
-      src: convertitProFeatureGraphic,
-      alt: 'Convertit Pro. Every tool. Pay once. Audio, video and image tools, offline, no ads.',
-    },
     screenshots: [
       {
         src: convertitProTools,
-        alt: 'The tools screen: convert, enhance and metadata tools in one place',
+        alt: 'The tools screen, with tabs for audio, video, image and metadata tools',
       },
       {
         src: convertitProCompressVideo,
-        alt: 'Compress several videos at once, with HDR10+ handled with care',
+        alt: 'Compress several videos at once and keep HDR10 and HDR10+',
       },
       {
         src: convertitProReduceNoise,
@@ -248,19 +235,19 @@ export const apps: App[] = [
       },
       {
         src: convertitProTrim,
-        alt: 'Trim video and normalize loudness, with a size and time estimate',
+        alt: 'Trim a video with a preview, start and end times',
       },
       {
         src: convertitProConvertImage,
-        alt: 'Convert images like HEIC, with a quality slider',
+        alt: 'Convert several images at once, with presets and a quality slider',
       },
       {
         src: convertitProCompressCustom,
-        alt: 'Compress video with its own resolution, frame rate and audio settings',
+        alt: 'Compress video with your own resolution, quality and frame rate',
       },
       {
         src: convertitProMediaInfo,
-        alt: 'Media info: a plain verdict plus every detail of a file',
+        alt: 'Media info: quality, length and where a file plays, then every detail',
       },
     ],
     features: [
@@ -348,7 +335,7 @@ export const apps: App[] = [
       {
         question: 'How much does Convertit Pro cost?',
         answer:
-          'Convertit Pro is a one-time purchase on Google Play, with no subscription and no ads. Google Play sets the price for each country, and the current prices are listed with the app details on this page. One purchase unlocks the 14 tools listed on this page. Future new tools may be separate and will be listed here before any charge.',
+          'Convertit Pro is a one-time purchase of $4.99 (USD) on Google Play, the same in every region, with no subscription and no ads. One purchase unlocks the 14 tools listed on this page. Future new tools may be separate and will be listed here before any charge.',
       },
       {
         question: 'Does Convertit Pro upload my files?',
@@ -510,10 +497,6 @@ export const apps: App[] = [
     privacyPath: '/hy2ng-privacy/',
   },
 ];
-
-/** The app marked `featured` is shown as a banner, and the ones as cards. */
-export const featuredApp = apps.find((app) => app.featured);
-export const otherApps = apps.filter((app) => app !== featuredApp);
 
 export function getApp(slug: string): App | undefined {
   return apps.find((app) => app.slug === slug);

@@ -12,19 +12,22 @@ import Base from '../layouts/Base.astro';
   description="Get help with Convertit, OpenLoader or Hy2NG, suggest a feature, or talk to The Byte Array about working together."
   breadcrumbs={[{ name: 'Contact', path: '/contact/' }]}
 >
-  <div class="mx-auto max-w-3xl">
+  <div>
     <div data-pagefind-body>
       <PageHeader
         title="Contact"
         lede="Get help with an app, ask for a refund, report a bug, or talk to us about working together."
+        icon="mail"
+        shape="flower"
+        morphTo="clover"
       />
 
-      <div class="flex flex-col gap-12">
-          <div class="rounded-xl-inc rounded-tr-md bg-surface-container p-6 sm:rounded-2xl sm:rounded-tr-md sm:p-10">
+      <div class="grid items-start gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div class="panel panel-wide p-6 sm:p-12">
           <ContactForm />
         </div>
 
-          <aside class="grid gap-8 sm:grid-cols-2">
+          <aside class="tiles max-sm:-mx-2 [&>div]:p-6 sm:[&>div]:p-8">
           <div>
             <h2 class="flex items-center gap-2 font-display text-title-lg">
               <Icon name="mail" class="text-primary" />

@@ -1,0 +1,46 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  /** Leave empty when the text beside the phone already says what it shows. */
+  alt?: string;
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { src, alt = '', sizes = '20rem', loading = 'lazy', class: className, ...rest } = Astro.props;
+---
+
+<!-- An app screen in a drawn phone. Set its width with a class; everything else scales. -->
+<div class:list={['phone', className]} {...rest}>
+  <div class="phone-screen" style={`aspect-ratio: ${src.width} / ${src.height}`}>
+    <slot>
+      <Image src={src} alt={alt} widths={[280, 420, 618]} sizes={sizes} loading={loading} class="size-full object-cover" />
+    </slot>
+  </div>
+</div>
+
+<style is:global>
+  .phone {
+    container-type: inline-size;
+    filter: drop-shadow(0 1.5rem 1.75rem rgb(0 0 0 / 0.28));
+  }
+
+  .phone-screen {
+    position: relative;
+    overflow: clip;
+    box-sizing: content-box;
+    width: calc(100% - 7cqi);
+    border: 3.5cqi solid #0b0c0b;
+    border-radius: 14cqi;
+    background-color: #0b0c0b;
+  }
+
+  .phone-screen img {
+    border-radius: 10.5cqi;
+  }
+</style>

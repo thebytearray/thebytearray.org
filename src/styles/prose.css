@@ -14,6 +14,7 @@
 /* Headings */
 .prose :is(h2, h3, h4) {
   font-family: var(--font-display);
+  font-variation-settings: 'ROND' 100;
   text-wrap: balance;
   scroll-margin-top: 5.5rem;
 }
@@ -142,11 +143,11 @@
 /* Blockquote: a tonal container rather than a left rule */
 .prose blockquote {
   padding: clamp(1.125rem, 5vw, 1.5rem) clamp(1.25rem, 5.5vw, 1.75rem);
-  border-radius: var(--radius-xl);
-  border-top-left-radius: var(--radius-xs);
+  border-radius: var(--radius-xl-inc);
   background-color: var(--color-tertiary-container);
   color: var(--color-on-tertiary-container);
   font-family: var(--font-display);
+  font-variation-settings: 'ROND' 100;
   font-size: clamp(1.1875rem, 4.5vw, var(--text-title-lg));
   line-height: 1.4;
 }

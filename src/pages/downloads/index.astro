@@ -32,10 +32,13 @@ const jsonLd = entries.map(({ app, download }) => ({
   breadcrumbs={[{ name: 'Downloads', path: '/downloads/' }]}
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-4xl">
+  <div>
     <PageHeader
       title="Downloads"
       lede="Download our free apps as APK files from our public GitHub repository. Each download shows its version, file size and SHA-256 checksum, so you can check your file."
+      icon="arrow_downward"
+      shape="burst"
+      morphTo="cookie"
     />
 
     {
@@ -52,7 +55,7 @@ const jsonLd = entries.map(({ app, download }) => ({
           .
         </p>
       ) : (
-        <div class="grid gap-3 sm:gap-4" data-pagefind-body>
+        <div class="mx-auto grid max-w-5xl gap-3 sm:gap-4" data-pagefind-body>
           {entries.map(({ app, download }) => (
             <DownloadCard app={app} download={download} />
           ))}
@@ -60,7 +63,7 @@ const jsonLd = entries.map(({ app, download }) => ({
       )
     }
 
-    <details class="group mt-14 sm:mt-20">
+    <details class="group mx-auto mt-14 max-w-5xl sm:mt-20">
       <summary
         class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full pr-4 font-display text-headline-md marker:hidden [&::-webkit-details-marker]:hidden"
       >

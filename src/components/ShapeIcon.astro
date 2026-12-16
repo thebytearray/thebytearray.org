@@ -1,0 +1,26 @@
+---
+import type { IconName } from '../data/icons';
+import type { ShapeKind } from '../lib/shape';
+import Icon from './Icon.astro';
+import Shape from './Shape.astro';
+
+interface Props {
+  icon: IconName;
+  kind?: ShapeKind;
+  lobes?: number;
+  depth?: number;
+  morphTo?: ShapeKind;
+  /** Box size, e.g. `size-14`. */
+  class?: string;
+  shapeClass?: string;
+  iconClass?: string;
+}
+
+const { icon, kind, lobes, depth, morphTo, class: className = 'size-14', shapeClass = 'text-primary-container', iconClass = 'text-[1.5rem] text-on-primary-container' } = Astro.props;
+---
+
+<!-- An icon on an expressive shape. Inside a `.group` the shape can morph on hover. -->
+<span class:list={['relative grid flex-none place-items-center', className]} aria-hidden="true">
+  <Shape kind={kind} lobes={lobes} depth={depth} morphTo={morphTo} class:list={['absolute inset-0 size-full', shapeClass]} />
+  <Icon name={icon} class:list={['relative [--icon-fill:1]', iconClass]} />
+</span>

@@ -10,12 +10,16 @@ const POINTS = 180;
 /** Radius (0..1 of the half-size) for an angle in radians. */
 type Radius = (theta: number) => number;
 
-function trace(radius: Radius): string {
+/** `soften` averages that many neighbouring rays on each side, which rounds sharp tips and valleys. */
+function trace(radius: Radius, soften = 0): string {
+  const step = (Math.PI * 2) / POINTS;
   const coords: string[] = [];
   for (let i = 0; i < POINTS; i++) {
     const theta = (i / POINTS) * Math.PI * 2;
-    const r = 50 * Math.min(1, Math.max(0, radius(theta)));
-    coords.push(`${(50 + r * Math.cos(theta)).toFixed(1)} ${(50 + r * Math.sin(theta)).toFixed(1)}`);
+    let sum = 0;
+    for (let j = -soften; j <= soften; j++) sum += radius(theta + j * step);
+    const r = 50 * Math.min(1, Math.max(0, sum / (2 * soften + 1)));
+    coords.push(`${(50 + r * Math.cos(theta)).toFixed(2)} ${(50 + r * Math.sin(theta)).toFixed(2)}`);
   }
   return `M${coords.join('L')}Z`;
 }
@@ -41,11 +45,11 @@ export function scallop(lobes: number, depth = 0.09): string {
 
 /** Round petals meeting in sharp valleys. */
 export function flower(petals: number, depth = 0.26): string {
-  return trace((theta) => 1 - depth + depth * Math.abs(Math.cos((petals * theta) / 2)));
+  return trace((theta) => 1 - depth + depth * Math.abs(Math.cos((petals * theta) / 2)), 2);
 }
 
 /**
- * Star with straight edges, sharp points and sharp valleys. Use a point count
+ * Star with straight edges and softly rounded tips. Use a point count
  * that divides POINTS into an even number of samples (10, 15, 18, 30...) so
  * every tip and valley lands exactly on a sample.
  */
@@ -57,7 +61,7 @@ export function burst(points: number, depth = 0.2): string {
     const phi = Math.abs((((theta + half) % (2 * half)) + 2 * half) % (2 * half) - half);
     // Polar form of the straight line from a tip (r = 1) to a valley (r = inner).
     return (inner * Math.sin(half)) / (Math.sin(phi) + inner * Math.sin(half - phi));
-  });
+  }, Math.max(1, Math.round(20 / points)));
 }
 
 /** Regular polygon with rounded corners; one corner points up. */
@@ -145,3 +149,14 @@ export const shapes = {
 } as const;
 
 export type ShapeKind = keyof typeof shapes;
+
+/** The SVG path of a shape, in a 100x100 viewBox. */
+export function shapePath(kind: ShapeKind, lobes?: number, depth?: number): string {
+  return (shapes[kind] as (n?: number, d?: number) => string)(lobes, depth);
+}
+
+/** Inline style that cuts an element (an avatar, a photo) to a shape. */
+export function shapeMask(kind: ShapeKind, lobes?: number, depth?: number): string {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='${shapePath(kind, lobes, depth)}'/></svg>`;
+  return `mask: url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}") center / 100% 100% no-repeat`;
+}

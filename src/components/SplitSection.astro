@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  lede?: string;
+  class?: string;
+}
+
+const { id, title, lede, class: className } = Astro.props;
+---
+
+<!-- A reading section: the heading stays in view on the left while its content scrolls past. -->
+<section
+  aria-labelledby={id}
+  class:list={['grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-6', className]}
+>
+  <div class="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:self-start">
+    <h2 id={id} class="font-display text-section text-balance">{title}</h2>
+    {lede && <p class="mt-3 max-w-md text-body-lg text-pretty text-on-surface-variant">{lede}</p>}
+    <slot name="aside" />
+  </div>
+  <div class="min-w-0"><slot /></div>
+</section>

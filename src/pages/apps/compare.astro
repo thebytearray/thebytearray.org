@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Chip from '../../components/Chip.astro';
+import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import { apps } from '../../data/apps';
 import { brands } from '../../data/site';
@@ -12,7 +12,7 @@ const free = apps.find((app) => app.slug === 'convertit')!;
 const pro = apps.find((app) => app.slug === 'convertit-pro')!;
 const columns = [
   { app: free, price: 'Free' },
-  { app: pro, price: getPrices(pro).map(formatPrice).join(' · ') },
+  { app: pro, price: getPrices(pro).map(formatPrice).join(', ') },
 ];
 
 // Read from both apps' source. `true` is a check, `false` a dash, text is
@@ -79,32 +79,32 @@ const both = ['No internet permission', 'No ads', 'No tracking', 'No account', '
     { name: 'Compare', path: '/apps/compare/' },
   ]}
 >
-  <div class="mx-auto max-w-4xl">
-    <div class="pt-2 sm:pt-6" data-pagefind-body>
+  <div>
+    <div class="pt-1" data-pagefind-body>
       <Breadcrumbs items={[{ label: 'Apps', href: '/apps/' }, { label: 'Compare' }]} />
 
-      <header class="pt-6 pb-8 text-center sm:pt-10 sm:pb-12">
+      <header class="panel panel-primary panel-wide mt-3 mb-10 px-6 py-12 sm:mb-16 sm:px-12 sm:py-20">
         <h1 class="font-display text-hero text-balance">Free or Pro?</h1>
-        <p class="mx-auto mt-4 max-w-xl text-title-lg font-normal text-pretty text-on-surface-variant">
+        <p class="mt-5 max-w-xl text-title-lg font-medium text-pretty">
           Free converts audio. Pro does video, images and more, for one payment.
         </p>
-        <ul class="mt-6 flex flex-wrap justify-center gap-2">
-          {both.map((item) => <li class="chip chip-sm chip-tonal">{item}</li>)}
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {both.map((item) => <li class="chip chip-tonal">{item}</li>)}
         </ul>
       </header>
 
-      <table class="w-full border-collapse text-left">
+      <table class="mx-auto w-full max-w-5xl border-separate border-spacing-x-0 border-spacing-y-[3px] text-left">
         <caption class="sr-only">Features in Convertit and Convertit Pro</caption>
         <thead class="sticky top-(--header-height) z-10 bg-surface">
-          <tr class="border-b border-outline-variant">
+          <tr>
             <th scope="col" class="py-4"><span class="sr-only">Feature</span></th>
             {
               columns.map(({ app, price }) => (
-                <th scope="col" class="w-[34%] px-2 py-4 align-bottom sm:w-56">
+                <th scope="col" class="w-[32%] px-2 py-4 align-bottom sm:w-64 sm:px-5">
                   <a href={`/apps/${app.slug}/`} class="group flex flex-col items-start gap-2">
-                    <Image src={app.icon} alt="" width={96} height={96} class="size-10 rounded-[22%] sm:size-12" />
+                    <Image src={app.icon} alt="" width={96} height={96} class="size-10 rounded-[28%] sm:size-14" />
                     <span class="font-display text-title-md group-hover:text-primary sm:text-title-lg">{app.name}</span>
-                    <span class="text-label-md font-normal text-on-surface-variant tabular-nums">{price}</span>
+                    <span class="text-label-md font-normal text-on-surface-variant">{price}</span>
                   </a>
                 </th>
               ))
@@ -115,20 +115,20 @@ const both = ['No internet permission', 'No ads', 'No tracking', 'No account', '
           groups.map(({ title, rows }) => (
             <tbody>
               <tr>
-                <th scope="colgroup" colspan="3" class="pt-8 pb-2 font-display text-headline-sm">
+                <th scope="colgroup" colspan="3" class="pt-12 pb-4 font-display text-headline-lg font-bold">
                   {title}
                 </th>
               </tr>
               {rows.map(([feature, ...cells]) => (
-                <tr class="border-b border-outline-variant">
-                  <th scope="row" class="py-3 pr-2 text-body-md font-normal">
+                <tr class="compare-row">
+                  <th scope="row" class="px-4 py-4 text-body-lg leading-snug font-medium sm:px-6">
                     {feature}
                   </th>
-                  {cells.map((cell) => (
-                    <td class="px-2 py-3 text-body-sm text-on-surface-variant">
+                  {cells.map((cell, i) => (
+                    <td data-scheme={i === 1 ? pro.slug : undefined} class:list={['px-2 py-4 text-body-md sm:px-5', i === 1 ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container text-on-surface-variant']}>
                       {cell === true ? (
                         <>
-                          <Icon name="check" class="text-primary" />
+                          <Icon name="check" class="text-[1.5rem]" />
                           <span class="sr-only">Yes</span>
                         </>
                       ) : cell === false ? (
@@ -148,20 +148,17 @@ const both = ['No internet permission', 'No ads', 'No tracking', 'No account', '
         }
       </table>
 
-      <div class="mt-12 grid gap-3 sm:grid-cols-2">
+      <div class="mx-auto mt-16 grid max-w-5xl gap-2 sm:grid-cols-2 sm:gap-3">
         {
           columns.map(({ app, price }) => (
-            <div class="flex items-center justify-between gap-4 rounded-xl bg-surface-container p-5">
+            <div data-scheme={app.slug} class="panel panel-primary panel-wide flex flex-col items-start gap-8 p-6 sm:p-10">
               <span>
-                <span class="block font-display text-title-lg">{app.name}</span>
-                <span class="text-label-md text-on-surface-variant tabular-nums">{price}</span>
+                <span class="block font-display text-headline-lg font-bold sm:text-display-sm">{app.name}</span>
+                <span class="text-title-md font-medium">{price}</span>
               </span>
-              <Chip href={app.playStoreUrl} variant="filled" aria-label={`Get ${app.name} on Google Play`}>
-                <svg viewBox="0 0 24 24" class="size-4 flex-none" fill="currentColor" aria-hidden="true">
-                  <path d={brands.googlePlay}></path>
-                </svg>
+              <Button href={app.playStoreUrl} brand={brands.googlePlay} aria-label={`Get ${app.name} on Google Play`}>
                 Get it
-              </Chip>
+              </Button>
             </div>
           ))
         }
@@ -169,3 +166,20 @@ const both = ['No internet permission', 'No ads', 'No tracking', 'No account', '
     </div>
   </div>
 </Base>
+
+<style>
+  /* Each row is one segment, round at its outer ends. */
+  .compare-row > th {
+    border-radius: 1.25rem 0.375rem 0.375rem 1.25rem;
+    background-color: var(--color-surface-container);
+  }
+
+  .compare-row > td {
+    border-radius: 0.375rem;
+    border-left: 3px solid var(--color-surface);
+  }
+
+  .compare-row > td:last-child {
+    border-radius: 0.375rem 1.25rem 1.25rem 0.375rem;
+  }
+</style>

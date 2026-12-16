@@ -48,19 +48,26 @@
 
 @theme {
   /* Typefaces */
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /* One family in two voices: fully rounded for display, plain for text. */
+  --font-display: 'Google Sans Flex Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display--font-variation-settings: 'ROND' 100;
+  --font-sans: 'Google Sans Flex Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Type scale: display / headline / title / body / label */
   --text-*: initial;
   /* Page titles. Fluid, so the one large heading on a page scales with the
      viewport instead of each page picking its own clamp(). */
-  --text-hero: clamp(2.5rem, 6vw, 4.5rem);
-  --text-hero--line-height: 1;
+  --text-hero: clamp(2.625rem, 5.6vw, 5.25rem);
+  --text-hero--line-height: 0.98;
   --text-hero--letter-spacing: -0.03em;
-  --text-hero--font-weight: 700;
-  --text-page-title: clamp(2rem, 5vw, 3.5rem);
+  --text-hero--font-weight: 750;
+  /* Section headings on the marketing pages: one step under the hero. */
+  --text-section: clamp(2rem, 3.6vw, 3.25rem);
+  --text-section--line-height: 1.02;
+  --text-section--letter-spacing: -0.03em;
+  --text-section--font-weight: 700;
+  --text-page-title: clamp(2.25rem, 5vw, 4rem);
   --text-page-title--line-height: 1.05;
   --text-page-title--letter-spacing: -0.025em;
   --text-page-title--font-weight: 700;
@@ -141,6 +148,8 @@
   --radius-xl-inc: 2rem;
   --radius-2xl: 3rem;
   --radius-3xl: 4.5rem;
+  /* Panels: the large containers pages are built from. */
+  --radius-panel: clamp(2rem, 4vw, 3.5rem);
   --radius-full: 624.9375rem;
 
   /* Elevation levels 1-5 */
@@ -244,6 +253,13 @@
     cursor: pointer;
   }
 
+  /* Scrollbars follow the scheme. */
+  html {
+    scrollbar-color: var(--color-outline) transparent;
+    accent-color: var(--color-primary);
+    caret-color: var(--color-primary);
+  }
+
   ::selection {
     background-color: var(--color-primary);
     color: var(--color-on-primary);
@@ -329,6 +345,206 @@
     .fill-on-hover:hover {
       --icon-fill: 1;
     }
+  }
+
+  /*
+   * Panels: full containers in one of the scheme's container roles. Controls
+   * inside take the panel's own pair (--on, --panel), so a button keeps its
+   * contrast whichever color, scheme or theme the panel is in.
+   */
+  .panel {
+    --panel: var(--color-surface-container);
+    --on: var(--color-on-surface);
+    /* Big decorative shapes: the scheme's accents, softened into the panel. */
+    --art: color-mix(in oklab, var(--color-primary) 38%, var(--panel));
+    --art-2: color-mix(in oklab, var(--color-tertiary) 55%, var(--panel));
+    position: relative;
+    border-radius: var(--radius-panel);
+    background-color: var(--panel);
+    color: var(--on);
+  }
+
+  .panel-primary {
+    --panel: var(--color-primary-container);
+    --on: var(--color-on-primary-container);
+  }
+
+  .panel-secondary {
+    --panel: var(--color-secondary-container);
+    --on: var(--color-on-secondary-container);
+  }
+
+  .panel-tertiary {
+    --panel: var(--color-tertiary-container);
+    --on: var(--color-on-tertiary-container);
+  }
+
+  .panel:is(.panel-primary, .panel-secondary, .panel-tertiary) {
+    .btn-filled {
+      --btn-bg: var(--on);
+      color: var(--panel);
+    }
+
+    .btn-tonal {
+      --btn-bg: color-mix(in srgb, var(--on) 14%, var(--panel));
+      color: var(--on);
+    }
+
+    .btn-outlined {
+      border-color: var(--on);
+      color: var(--on);
+    }
+
+    .text-link {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline-color: var(--on);
+    }
+  }
+
+  /* On phones a panel reaches further out than the text around it. */
+  @media (max-width: 39.99rem) {
+    .panel-wide {
+      margin-inline: -0.5rem;
+    }
+  }
+
+  /*
+   * Segmented list: rows that belong together sit 3px apart with tight inner
+   * corners and large outer ones. The row under the pointer springs round.
+   */
+  .seg {
+    --seg-out: 1.75rem;
+    --seg-in: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1875rem;
+  }
+
+  .seg > * {
+    border-radius: var(--seg-in);
+    background-color: var(--seg-bg, var(--color-surface-container));
+    transition:
+      border-radius var(--duration-spring-fast) var(--ease-spring-fast),
+      background-color var(--duration-short4) var(--ease-effects);
+  }
+
+  .seg > :first-child {
+    border-start-start-radius: var(--seg-out);
+    border-start-end-radius: var(--seg-out);
+  }
+
+  .seg > :last-child {
+    border-end-start-radius: var(--seg-out);
+    border-end-end-radius: var(--seg-out);
+  }
+
+  .seg > * > :is(a, details > summary) {
+    border-radius: inherit;
+  }
+
+  .seg > :has(> a:focus-visible),
+  .seg > details[open] {
+    border-radius: var(--seg-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .seg > :has(> a:hover) {
+      border-radius: var(--seg-out);
+      background-color: var(--color-secondary-container);
+      color: var(--color-on-secondary-container);
+    }
+  }
+
+  /* Tiles in a grid, joined the same way: the wrapper owns the outer corners. */
+  .tiles {
+    display: grid;
+    gap: 0.1875rem;
+    overflow: clip;
+    border-radius: var(--radius-panel);
+  }
+
+  .tiles > * {
+    border-radius: 0.5rem;
+    background-color: var(--color-surface-container);
+  }
+
+  /*
+   * M3 Expressive connected button group. The chosen button turns into a full
+   * pill, and the pressed one grows while its neighbours give way.
+   */
+  .group-connected {
+    display: flex;
+    gap: 0.1875rem;
+  }
+
+  .group-connected > * {
+    display: flex;
+    flex: 1 1 auto;
+    transition: flex-grow var(--duration-spring-fast) var(--ease-spring-fast);
+  }
+
+  .group-connected :is(a, button) {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--group-bg, var(--color-surface-container-high));
+    color: var(--group-fg, var(--color-on-surface-variant));
+    font-size: var(--text-label-lg);
+    line-height: var(--text-label-lg--line-height);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      border-radius var(--duration-spring-fast) var(--ease-spring-fast),
+      padding var(--duration-spring-fast) var(--ease-spring-fast),
+      background-color var(--duration-short4) var(--ease-effects),
+      color var(--duration-short4) var(--ease-effects);
+  }
+
+  /* Three app names only fit the smallest phones without their icons. */
+  @media (max-width: 24rem) {
+    .group-connected:has(> :nth-child(3)) :is(a, button) {
+      padding-inline: 0.75rem;
+    }
+
+    .group-connected:has(> :nth-child(3)) img {
+      display: none;
+    }
+  }
+
+  .group-connected > :first-child :is(a, button) {
+    border-start-start-radius: 1.375rem;
+    border-end-start-radius: 1.375rem;
+  }
+
+  .group-connected > :last-child :is(a, button) {
+    border-start-end-radius: 1.375rem;
+    border-end-end-radius: 1.375rem;
+  }
+
+  .group-connected :is([aria-current='page'], [aria-pressed='true']) {
+    border-radius: 1.375rem !important;
+    background-color: var(--group-on-bg, var(--color-primary));
+    color: var(--group-on-fg, var(--color-on-primary));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group-connected :is(a, button):not([aria-current='page'], [aria-pressed='true']):hover {
+      border-radius: 1rem;
+      background-color: var(--group-hover-bg, var(--color-secondary-container));
+      color: var(--group-hover-fg, var(--color-on-secondary-container));
+    }
+  }
+
+  .group-connected :is(a, button):active {
+    padding-inline: 1.375rem;
   }
 
   /* Pill chip. The corner radius springs from full to large on hover: the
@@ -440,6 +656,7 @@
     --btn-bg: var(--color-primary);
     background-color: var(--btn-bg);
     color: var(--color-on-primary);
+    font-weight: 650;
   }
 
   .btn-tonal {
@@ -485,6 +702,32 @@
 
   .btn-sm:active {
     border-radius: 0.5rem;
+  }
+
+  /* Large size (72dp), for the one main action on a page. */
+  .btn-lg {
+    min-height: 4.5rem;
+    padding-inline: 2.25rem;
+    border-radius: 2.25rem;
+    font-size: var(--text-title-lg);
+    line-height: var(--text-title-lg--line-height);
+  }
+
+  .btn-lg:active {
+    border-radius: 1rem;
+  }
+
+  /* Narrow phones: large buttons slim down, and wrap rather than run off. */
+  @media (max-width: 29.99rem) {
+    .btn-lg {
+      min-height: 4rem;
+      max-width: 100%;
+      padding-inline: 1.5rem;
+      font-size: var(--text-title-md);
+      line-height: var(--text-title-md--line-height);
+      text-align: center;
+      white-space: normal;
+    }
   }
 
   /* A button that reads as a link in running text (it opens the mail app). */

@@ -1,0 +1,238 @@
+---
+// The interactive half of the home page hero: pick a job, and the shape and the
+// app on the phone change with it.
+import { Image } from 'astro:assets';
+import type { AppSlug } from '../data/apps';
+import { getApp } from '../data/apps';
+import { getScreen } from '../lib/screens';
+import { shapePath } from '../lib/shape';
+
+interface Job {
+  id: string;
+  label: string;
+  app: AppSlug;
+  screen: string;
+  alt: string;
+  shape: string;
+  color: string;
+}
+
+const jobs: Job[] = [
+  {
+    id: 'video',
+    label: 'Video',
+    app: 'convertit-pro',
+    screen: 'compress-video',
+    alt: 'Convertit Pro compressing three videos, with a choice of codec and output format',
+    shape: shapePath('burst', 10, 0.2),
+    color: 'var(--art)',
+  },
+  {
+    id: 'audio',
+    label: 'Audio',
+    app: 'convertit',
+    screen: 'formats',
+    alt: 'Convertit’s conversion settings: MP3 at 256 kbps',
+    shape: shapePath('cookie', 9, 0.07),
+    color: 'var(--art-2)',
+  },
+  {
+    id: 'images',
+    label: 'Images',
+    app: 'convertit-pro',
+    screen: 'convert-image',
+    alt: 'Convertit Pro converting four photos to WebP, with a quality slider',
+    shape: shapePath('flower', 8, 0.2),
+    color: 'color-mix(in oklab, var(--color-secondary) 60%, var(--panel))',
+  },
+];
+const first = jobs[0];
+---
+
+<div class="stage" data-stage data-job={first.id}>
+  <svg viewBox="0 0 100 100" class="stage-shape" aria-hidden="true" focusable="false">
+    <path d={first.shape} data-stage-shape style={`fill: ${first.color}`}></path>
+  </svg>
+
+  <div class="stage-phone phone">
+    <div class="phone-screen" style="aspect-ratio: 618 / 1372">
+      {
+        jobs.map((job, i) => (
+          <Image
+            src={getScreen(job.app, job.screen)}
+            alt={job.alt}
+            widths={[320, 480, 618]}
+            sizes="(min-width: 64rem) 21rem, 15rem"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            data-screen={job.id}
+            hidden={i !== 0}
+            class="absolute inset-0 size-full object-cover"
+          />
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="stage-controls">
+    <div class="group-connected" role="group" aria-label="What do you want to convert?">
+      {
+        jobs.map((job, i) => (
+          <span>
+            <button
+              type="button"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-pick={job.id}
+              data-shape={job.shape}
+              data-color={job.color}
+            >
+              {job.label}
+            </button>
+          </span>
+        ))
+      }
+    </div>
+    <p class="mt-2 grid text-center" aria-live="polite">
+      {
+        jobs.map((job, i) => (
+          <a
+            href={`/apps/${job.app}/`}
+            data-caption={job.id}
+            hidden={i !== 0}
+            class="inline-flex min-h-9 items-center justify-center gap-1 rounded-full text-label-lg font-semibold hover:underline hover:underline-offset-4"
+          >
+            See {getApp(job.app)!.name}
+          </a>
+        ))
+      }
+    </p>
+  </div>
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    height: 34rem;
+    /* The phone runs off the bottom of the panel, behind the controls. */
+    isolation: isolate;
+  }
+
+  .stage-shape {
+    position: absolute;
+    z-index: -1;
+    top: -1rem;
+    left: 50%;
+    width: min(34rem, 128%);
+    max-width: none;
+    translate: -50% 0;
+    rotate: var(--turn, 0deg);
+    transition: rotate 900ms var(--ease-spring-slow);
+  }
+
+  .stage-shape path {
+    transition:
+      d 700ms var(--ease-spring),
+      fill var(--duration-medium4) var(--ease-effects);
+  }
+
+  .stage-phone {
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    width: 15rem;
+    translate: -50% 0;
+  }
+
+  .stage-phone :global(img) {
+    transition:
+      opacity var(--duration-medium1) var(--ease-effects),
+      translate var(--duration-spring) var(--ease-spring),
+      display var(--duration-medium1) allow-discrete;
+  }
+
+  .stage-phone :global(img[hidden]) {
+    display: none;
+    opacity: 0;
+    translate: 0 -2rem;
+  }
+
+  @starting-style {
+    .stage-phone :global(img:not([hidden])) {
+      opacity: 0;
+      translate: 0 3rem;
+    }
+  }
+
+  .stage-controls {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    margin-inline: auto;
+    width: min(100%, 26rem);
+    padding: 0.5rem 0.5rem 0.25rem;
+    border-radius: 2rem;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  @media (min-width: 64rem) {
+    .stage {
+      height: 100%;
+      min-height: 42rem;
+    }
+
+    .stage-shape {
+      top: 50%;
+      width: 46rem;
+      translate: -50% -54%;
+    }
+
+    .stage-phone {
+      top: 2.5rem;
+      left: 54%;
+      width: 20rem;
+    }
+
+    .stage-controls {
+      left: 8%;
+      bottom: 1.75rem;
+    }
+  }
+</style>
+
+<script>
+  function setup(stage: HTMLElement) {
+    const $ = <T extends Element>(selector: string) => stage.querySelector<T>(selector)!;
+    const shape = $<SVGPathElement>('[data-stage-shape]');
+    const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    let turn = 0;
+
+    function pick(button: HTMLButtonElement) {
+      const { pick: id, shape: d, color } = button.dataset;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      for (const el of stage.querySelectorAll<HTMLElement>('[data-screen]')) el.hidden = el.dataset.screen !== id;
+      for (const el of stage.querySelectorAll<HTMLElement>('[data-caption]')) el.hidden = el.dataset.caption !== id;
+      // The attribute covers browsers that cannot animate `d` from CSS.
+      shape.setAttribute('d', d!);
+      shape.style.setProperty('d', `path('${d}')`);
+      shape.style.fill = color!;
+      turn += 40;
+      stage.style.setProperty('--turn', `${turn}deg`);
+    }
+
+    // Set from the start, so the first change has something to morph from.
+    shape.style.setProperty('d', `path('${shape.getAttribute('d')}')`);
+    for (const button of buttons) button.addEventListener('click', () => pick(button));
+  }
+
+  function init() {
+    for (const stage of document.querySelectorAll<HTMLElement>('[data-stage]:not([data-ready])')) {
+      stage.dataset.ready = '';
+      setup(stage);
+    }
+  }
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

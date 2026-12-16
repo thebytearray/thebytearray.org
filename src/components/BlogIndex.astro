@@ -27,16 +27,19 @@ for (const post of posts) {
   lede={activeTag
     ? `${posts.length} ${posts.length === 1 ? 'post' : 'posts'} tagged “${activeTag}”.`
     : 'Updates on our apps, and why we made the decisions we did.'}
+  icon="article"
+  lobes={9}
+  depth={0.07}
 />
 
 <div
   class:list={[
-    'mb-8 flex flex-wrap items-start justify-center gap-2 sm:mb-12',
+    'mb-8 flex flex-wrap items-start justify-between gap-2 sm:mb-14 lg:px-6',
     allPosts.length === 0 && 'hidden',
   ]}
 >
 <nav aria-label="Filter by tag">
-  <ul class="flex flex-wrap justify-center gap-2">
+  <ul class="flex flex-wrap gap-2">
     <li>
       <Chip href="/blog/" variant={activeTag ? 'outlined' : 'filled'} aria-current={activeTag ? undefined : 'page'}>
         All
@@ -65,16 +68,16 @@ for (const post of posts) {
 </Chip>
 </div>
 
-<div class="flex flex-col gap-10 sm:gap-12">
+<div class="flex flex-col gap-14 sm:gap-20">
   {
     [...years].map(([year, yearPosts]) => (
-      <section aria-labelledby={`y${year}`} class="flex flex-col gap-3">
-        <h2 id={`y${year}`} class="font-display text-headline-md text-on-surface-variant">
+      <section aria-labelledby={`y${year}`} class="grid gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:px-6">
+        <h2 id={`y${year}`} class="font-display text-section lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:self-start">
           {year}
         </h2>
-        <ul class="divide-y divide-outline-variant border-y border-outline-variant">
+        <ul class="seg max-sm:-mx-2">
           {yearPosts.map((post) => (
-            <li class="py-1">
+            <li>
               <PostRow post={post} />
             </li>
           ))}

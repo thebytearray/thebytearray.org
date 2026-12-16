@@ -27,20 +27,20 @@ const updatedLabel = new Date(`${download.updated}T00:00:00Z`).toLocaleDateStrin
   id={app.slug}
   aria-labelledby={`${app.slug}-name`}
   class:list={[
-    'scroll-mt-24 overflow-clip rounded-xl-inc rounded-tl-md bg-surface-container sm:rounded-2xl sm:rounded-tl-md lg:rounded-3xl lg:rounded-tl-lg',
+    'panel panel-wide scroll-mt-24 overflow-clip',
     className,
   ]}
 >
   <div class="flex flex-col gap-6 p-6 sm:p-8 lg:p-10">
     <div class="flex items-center gap-4 sm:gap-5">
-      <Image src={app.icon} alt="" width={128} height={128} class="size-14 flex-none rounded-[22%] sm:size-16" />
+      <Image src={app.icon} alt="" width={128} height={128} class="size-16 flex-none rounded-[28%] sm:size-24" />
       <div class="min-w-0">
-        <Heading id={`${app.slug}-name`} class="font-display text-headline-md sm:text-headline-lg">
+        <Heading id={`${app.slug}-name`} class="font-display text-section">
           {app.name}
         </Heading>
         <p class="mt-1 text-body-lg text-pretty text-on-surface-variant">{app.tagline}</p>
         <p class="mt-1 text-label-lg text-primary">
-          v{download.versionName} · {formatSize(download.sizeBytes)} · Updated {updatedLabel}
+          Version {download.versionName}, {formatSize(download.sizeBytes)}, updated {updatedLabel}
         </p>
       </div>
     </div>
@@ -50,7 +50,7 @@ const updatedLabel = new Date(`${download.updated}T00:00:00Z`).toLocaleDateStrin
         <a
           href={download.file}
           download={fileName}
-          class="chip chip-filled fill-on-hover"
+          class="btn btn-filled fill-on-hover"
           aria-label={`Download APK: ${app.name} v${download.versionName}, ${formatSize(download.sizeBytes)}`}
         >
           <Icon name="arrow_downward" class="text-[1.125rem]" />

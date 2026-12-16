@@ -15,16 +15,12 @@ const tabs = apps
 ---
 
 <nav aria-label="Apps" class="flex justify-center">
-  <ul class="flex flex-wrap justify-center gap-1 rounded-xl bg-surface-container p-1">
+  <ul class="group-connected">
     {
       tabs.map((app) => (
         <li>
-          <a
-            href={`/apps/${app.slug}/`}
-            aria-current={app.slug === current ? 'page' : undefined}
-            class="flex min-h-10 items-center gap-2 rounded-[1.25rem] pr-4 pl-2 text-label-lg whitespace-nowrap text-on-surface-variant transition-expressive hover:rounded-md hover:bg-secondary-container hover:text-on-secondary-container aria-[current=page]:bg-primary aria-[current=page]:text-on-primary aria-[current=page]:hover:bg-primary aria-[current=page]:hover:text-on-primary"
-          >
-            <Image src={app.icon} alt="" width={64} height={64} class="size-6 rounded-[22%]" />
+          <a href={`/apps/${app.slug}/`} aria-current={app.slug === current ? 'page' : undefined}>
+            <Image src={app.icon} alt="" width={64} height={64} class="size-6 rounded-[28%]" />
             {app.name}
           </a>
         </li>

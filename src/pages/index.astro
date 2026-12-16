@@ -1,94 +1,82 @@
 ---
 import { Image } from 'astro:assets';
 import AlternativeToBadge from '../components/AlternativeToBadge.astro';
+import AppPanel from '../components/AppPanel.astro';
 import Button from '../components/Button.astro';
-import Icon from '../components/Icon.astro';
+import HeroStage from '../components/HeroStage.astro';
+import PostRow from '../components/PostRow.astro';
 import Shape from '../components/Shape.astro';
+import ShapeIcon from '../components/ShapeIcon.astro';
 import { apps } from '../data/apps';
 import { brands } from '../data/site';
 import Base from '../layouts/Base.astro';
-import PostRow from '../components/PostRow.astro';
-import { getPosts } from '../lib/posts';
-import { formatPrice, getPrices } from '../lib/prices';
+import { formatDate, getGuides, getPosts, postPath, readingTime } from '../lib/posts';
 
-const latestPosts = (await getPosts()).slice(0, 3);
+const [latest, ...olderPosts] = await getPosts();
+const reading = [...olderPosts.slice(0, 2), ...(await getGuides()).slice(0, 2)];
 // Only apps people can still install; free before paid, so the comparison
 // reads from the free app to the upgrade.
 const liveApps = apps.filter((app) => !app.discontinued).sort((a, b) => Number(!!a.paid) - Number(!!b.paid));
 const convertit = apps.find((app) => app.slug === 'convertit')!;
-// The first screen of each live app, shown in the hero.
-const heroShots = liveApps.map((app) => app.screenshots[0]);
 const reasons = [
   {
+    icon: 'lock',
+    shape: 'cookie',
     title: 'Your files stay on your phone',
     text: 'A video from your camera roll shouldn’t have to travel to someone else’s server just to become smaller. Both apps do the work on your phone, and neither has permission to use the internet, so Android itself stops them from sending your files anywhere.',
   },
   {
+    icon: 'visibility_off',
+    shape: 'clover',
     title: 'No sign-up, ads or tracking',
     text: 'There’s nothing to sign up for, and neither app shows ads or tracks what you do.',
   },
   {
+    icon: 'payments',
+    shape: 'sunny',
     title: 'Pay once for Pro',
     text: 'Convertit is free, and what it does today stays free. We get paid when someone buys Convertit Pro, once, on Google Play. There’s no subscription.',
   },
-];
-const moreLink =
-  'inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-label-lg text-primary transition-expressive hover:bg-primary-container hover:text-on-primary-container';
+] as const;
 ---
 
 <Base
   description="Convertit is a free offline audio and video converter for Android. Convertit Pro adds video compression with HDR10+, lossless audio and image tools for one payment."
 >
-  <!-- Hero: what we make, shown with the apps themselves, and one primary action. -->
-  <section class="grid gap-10 pt-8 pb-14 sm:pt-14 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:gap-16">
-    <div>
-      <h1 class="max-w-2xl font-display text-hero text-balance">
+  <!-- Hero: what we make and one primary action, beside a phone you can play with. -->
+  <section class="panel panel-primary panel-wide mt-2 grid grid-cols-[minmax(0,1fr)] overflow-clip lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+    <div class="relative z-1 flex flex-col justify-center px-6 pt-10 pb-6 sm:px-12 sm:pt-14 lg:py-16 lg:pr-0">
+      <h1 class="max-w-[11ch] font-display text-hero max-lg:max-w-2xl">
         Convert and compress video without uploading it
       </h1>
-      <p class="mt-6 max-w-xl text-title-lg font-normal text-pretty text-on-surface-variant sm:mt-8">
+      <p class="mt-6 max-w-lg text-title-lg font-medium text-pretty sm:mt-8">
         We’re The Byte Array. Our Android apps do the work on your phone, so your files never leave it. Convertit is
         free, and Pro is one payment.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <Button href={convertit.playStoreUrl} brand={brands.googlePlay}>Get Convertit free</Button>
-        <Button href="/apps/compare/" variant="tonal">Compare Free and Pro</Button>
+        <Button href={convertit.playStoreUrl} brand={brands.googlePlay} size="lg" class="max-sm:w-full">
+          Get Convertit free
+        </Button>
+        <Button href="/apps/compare/" variant="tonal" size="lg" class="max-sm:w-full">Compare Free and Pro</Button>
       </div>
-      <AlternativeToBadge app={convertit} class="mt-6" />
+      <AlternativeToBadge app={convertit} class="mt-8" />
     </div>
-
-    <!-- One screen from each app, fanned over an expressive shape. -->
-    <div class="relative mx-auto aspect-square w-full max-w-[20rem] sm:max-w-[26rem]">
-      <Shape lobes={9} depth={0.07} class="absolute inset-0 text-primary-container" />
-      {
-        heroShots.map((shot, i) => (
-          <Image
-            src={shot.src}
-            alt={shot.alt}
-            widths={[240, 360, 480]}
-            sizes="(min-width: 40rem) 12rem, 9rem"
-            loading="eager"
-            fetchpriority="high"
-            class:list={[
-              'absolute top-1/2 w-[44%] -translate-y-1/2 rounded-lg shadow-level3 sm:rounded-xl',
-              i === 0 ? 'left-[6%] -rotate-6' : 'right-[6%] rotate-6',
-            ]}
-          />
-        ))
-      }
+    <div class="px-4 pb-4 lg:px-8 lg:pb-0">
+      <HeroStage />
     </div>
   </section>
 
   <!-- Why the apps work the way they do, in plain words: what a first-time
        visitor needs to trust them, and how we get paid. -->
-  <section aria-labelledby="why">
-    <h2 id="why" class="text-center font-display text-headline-lg text-balance sm:text-display-sm">
-      Why we make them this way
-    </h2>
-    <div class="mt-8 grid gap-x-10 sm:mt-10 md:grid-cols-3">
+  <section aria-labelledby="why" class="mt-20 sm:mt-32">
+    <h2 id="why" class="max-w-3xl font-display text-section text-balance lg:px-6">Why we make them this way</h2>
+
+    <div class="tiles mt-8 max-sm:-mx-2 sm:mt-12 lg:grid-cols-3">
       {
-        reasons.map(({ title, text }) => (
-          <div class="border-t border-outline-variant py-6">
-            <h3 class="font-display text-title-lg leading-tight text-balance">{title}</h3>
+        reasons.map(({ icon, shape, title, text }) => (
+          <div class="p-6 sm:p-10">
+            <ShapeIcon icon={icon} kind={shape} class="size-20" iconClass="text-[2.25rem] text-on-primary-container" />
+            <h3 class="mt-6 font-display text-headline-md text-balance">{title}</h3>
             <p class="mt-2 text-body-lg text-pretty text-on-surface-variant">{text}</p>
           </div>
         ))
@@ -98,104 +86,68 @@ const moreLink =
 
   <!-- The apps people can install today, side by side so the choice is quick.
        Past apps live on the Apps page. -->
-  <section aria-labelledby="apps-title" id="apps" class="mt-16 scroll-mt-24 sm:mt-24">
-    <h2 id="apps-title" class="text-center font-display text-headline-lg text-balance sm:text-display-sm">
-      Which one do you need?
-    </h2>
-    <ul class="mt-6 grid gap-3 sm:mt-8 sm:gap-4 md:grid-cols-2">
-      {
-        liveApps.map((app) => (
-          <li class="flex flex-col rounded-xl bg-surface-container p-6 sm:p-8">
-            <a href={`/apps/${app.slug}/`} class="group flex items-center gap-4">
-              <Image
-                src={app.icon}
-                alt=""
-                width={128}
-                height={128}
-                loading="lazy"
-                class="size-14 flex-none rounded-[22%] sm:size-16"
-              />
-              <span class="min-w-0">
-                <span class="block font-display text-headline-sm group-hover:text-primary group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
-                  {app.name}
-                </span>
-                <span class="text-label-lg text-on-surface-variant">
-                  {app.paid ? `One-time purchase: ${getPrices(app).map(formatPrice).join(', ')}` : 'Free'}
-                </span>
-              </span>
-            </a>
-            {app.bestFor && <p class="mt-5 text-body-lg text-pretty">Pick it if {app.bestFor}</p>}
-            {
-              app.highlights && (
-                <ul class="mt-4 flex-1 space-y-2">
-                  {app.highlights.map((item) => (
-                    <li class="flex gap-3 text-body-md text-on-surface-variant">
-                      <Icon name="check" class="mt-0.5 flex-none text-[1.125rem] text-primary" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              )
-            }
-            <p class="mt-6 flex flex-wrap gap-2">
-              <Button
-                href={app.playStoreUrl}
-                brand={brands.googlePlay}
-                size="sm"
-                aria-label={`Get ${app.name} on Google Play`}
-              >
-                Google Play
-              </Button>
-              <Button href={`/apps/${app.slug}/`} variant="outlined" size="sm" aria-label={`${app.name} details`}>
-                Details
-              </Button>
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="mt-4 text-center">
-      <a href="/apps/compare/" class={moreLink}>
-        Full comparison
-        <Icon name="arrow_forward" class="text-[1.125rem]" />
-      </a>
-    </p>
-  </section>
-
-  <!-- Blog: latest posts. -->
-  <section aria-labelledby="blog" class="mx-auto mt-16 max-w-4xl sm:mt-24">
-    <div class="text-center">
-      <h2 id="blog" class="font-display text-headline-lg sm:text-display-sm">Blog</h2>
-      <p class="mt-1 text-body-lg text-on-surface-variant">App news and how-to guides.</p>
+  <section aria-labelledby="apps-title" id="apps" class="mt-20 scroll-mt-24 sm:mt-32">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 lg:px-6">
+      <h2 id="apps-title" class="font-display text-section text-balance">Which one do you need?</h2>
+      <Button href="/apps/compare/" variant="tonal">Full comparison</Button>
     </div>
-    {
-      latestPosts.length > 0 && (
-        <ul class="mt-6 divide-y divide-outline-variant border-y border-outline-variant sm:mt-8">
-          {latestPosts.map((post) => (
-            <li class="py-1">
-              <PostRow post={post} />
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    <p class="mt-4 text-center">
-      <a href="/blog/" class={moreLink}>
-        All posts
-        <Icon name="arrow_forward" class="text-[1.125rem]" />
-      </a>
-    </p>
+    <div class="mt-8 grid gap-2 sm:mt-12 sm:gap-3 md:grid-cols-2">
+      {liveApps.map((app) => <AppPanel app={app} />)}
+    </div>
   </section>
 
-  <!-- Closing block: the primary action again, for readers who got this far. -->
-  <section aria-label="Get Convertit" class="mx-auto mt-16 max-w-2xl text-center sm:mt-24">
-    <p class="text-title-lg font-normal text-pretty">
-      Some of our code, including this website, is <a href="/open-source/" class="text-link">open source</a>. If
-      something breaks or you have an idea, <a href="/contact/" class="text-link">tell us</a>.
-    </p>
-    <p class="mt-8">
-      <Button href={convertit.playStoreUrl} brand={brands.googlePlay}>Get Convertit free</Button>
-    </p>
-  </section>
-
+  <!-- The newest post, then more to read. -->
+  {
+    latest && (
+      <section aria-labelledby="blog" class="mt-20 sm:mt-32">
+        <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 lg:px-6">
+          <div>
+            <h2 id="blog" class="font-display text-section">Blog</h2>
+            <p class="mt-2 text-title-lg font-normal text-on-surface-variant">App news and how-to guides.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <Button href="/blog/" variant="tonal">All posts</Button>
+            <Button href="/guides/" variant="tonal">All guides</Button>
+          </div>
+        </div>
+        <div class="mt-8 grid gap-2 sm:mt-12 sm:gap-3 lg:grid-cols-2">
+          <a
+            href={postPath(latest)}
+            class="panel panel-wide panel-secondary group flex flex-col overflow-clip transition-expressive hover:rounded-xl-inc"
+          >
+            {latest.data.cover ? (
+              <Image
+                src={latest.data.cover}
+                alt=""
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 64rem) 44rem, 100vw"
+                loading="lazy"
+                class="aspect-2/1 w-full object-cover"
+              />
+            ) : (
+              <span class="relative block aspect-2/1 overflow-clip bg-primary-container">
+                <Shape kind="flower" morphTo="cookie" class="absolute -top-1/3 -right-10 w-3/5 text-tertiary" />
+              </span>
+            )}
+            <span class="mt-auto block p-6 sm:p-10">
+              <h3 class="font-display text-headline-lg font-bold text-balance sm:text-display-sm">{latest.data.title}</h3>
+              <p class="mt-3 text-body-lg text-pretty">{latest.data.description}</p>
+              <p class="mt-4 flex flex-wrap gap-x-4 text-label-lg">
+                <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}</time>
+                <span>{readingTime(latest.body)} min read</span>
+                <span>{latest.data.author}</span>
+              </p>
+            </span>
+          </a>
+          <ul class="seg max-sm:-mx-2" style="--seg-out: var(--radius-panel)">
+            {reading.map((post) => (
+              <li class="flex-1">
+                <PostRow post={post} compact />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 </Base>

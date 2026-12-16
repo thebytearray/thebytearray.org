@@ -110,11 +110,6 @@ export const team: TeamMember[] = [
     avatar: 'https://github.com/codewithtamim.png',
   },
   {
-    name: 'Bat',
-    role: 'Chief operating officer',
-    bio: 'Handles communication, including customer support.',
-  },
-  {
     name: 'Shafin',
     role: 'QA intern',
     bio: 'Responsible for testing and quality assurance across all of our apps.',

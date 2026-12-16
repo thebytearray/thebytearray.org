@@ -11,16 +11,14 @@ const guides = await getGuides();
   title="Guides"
   description="Step-by-step guides to our apps: every setting explained, what it does and when to change it."
 >
-  <div class="mx-auto max-w-4xl">
-    <PageHeader title="Guides" lede="How our apps work, one setting at a time." />
-    <ul class="divide-y divide-outline-variant border-y border-outline-variant">
+    <PageHeader title="Guides" lede="How our apps work, one setting at a time." icon="menu_book" shape="clover" morphTo="cookie" tone="tertiary" />
+    <ul class="seg mx-auto max-w-5xl max-sm:-mx-2">
       {
         guides.map((guide) => (
-          <li class="py-1">
+          <li>
             <PostRow post={guide} />
           </li>
         ))
       }
     </ul>
-  </div>
 </Base>

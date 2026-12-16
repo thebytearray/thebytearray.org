@@ -27,11 +27,11 @@ const colors = [
         aria-pressed={value === '' ? 'true' : 'false'}
         aria-label={`${name} accent color`}
         title={name}
-        class="group grid size-10 place-items-center rounded-full"
+        class="group grid size-12 place-items-center rounded-full"
       >
         <!-- The chosen color is the full-size shape; the others sit smaller. -->
         <span
-          class="block size-7 scale-[0.7] transition-expressive group-hover:scale-[0.85] group-aria-pressed:scale-100 group-aria-pressed:rotate-[22.5deg]"
+          class="block size-10 scale-[0.7] transition-expressive group-hover:scale-[0.85] group-aria-pressed:scale-100 group-aria-pressed:rotate-[22.5deg]"
           style={`color: ${hex}`}
         >
           <Shape lobes={8} depth={0.12} />

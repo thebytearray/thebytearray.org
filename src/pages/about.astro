@@ -2,12 +2,14 @@
 import Chip from '../components/Chip.astro';
 import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
+import SplitSection from '../components/SplitSection.astro';
 import { apps } from '../data/apps';
 import { brands, site, team } from '../data/site';
 import Base from '../layouts/Base.astro';
+import { shapeMask, type ShapeKind } from '../lib/shape';
 
-const section = 'mx-auto flex w-full max-w-3xl flex-col gap-5';
-const sectionTitle = 'text-center font-display text-headline-md text-balance';
+// Each person gets a shape of their own.
+const portraits: ShapeKind[] = ['cookie', 'clover', 'flower'];
 // Same round icon button as the footer's social links.
 const iconLink =
   'grid size-11 place-items-center rounded-[1.375rem] transition-expressive hover:rounded-lg hover:bg-secondary-container hover:text-on-secondary-container';
@@ -22,12 +24,16 @@ const iconLink =
     <PageHeader
       title="About The Byte Array"
       lede="We’re a small software company registered in England and Wales. We make Android apps that work on your files without sending them anywhere, and we publish some of our code on GitHub."
+      icon="devices"
+      shape="cookie"
+      lobes={9}
+      depth={0.07}
+      morphTo="clover"
     />
 
-    <div class="flex flex-col gap-16 sm:gap-24">
-      <section aria-labelledby="data" class={section}>
-        <h2 id="data" class={sectionTitle}>Why we exist</h2>
-        <div class="space-y-4 text-body-lg text-pretty">
+    <div class="flex flex-col gap-20 sm:gap-32">
+      <SplitSection id="data" title="Why we exist">
+        <div class="space-y-4 text-title-lg leading-relaxed font-normal text-pretty">
           <p>
             Most of what people do to their media on a phone (shrink a video to send it, pull the audio out of a clip, turn
             a HEIC photo into a JPG) doesn’t need a server. We build apps that do that work on the phone itself, so your
@@ -49,11 +55,10 @@ const iconLink =
             }.
           </p>
         </div>
-      </section>
+      </SplitSection>
 
-      <section aria-labelledby="what-we-build" class={section}>
-        <h2 id="what-we-build" class={sectionTitle}>What we make</h2>
-        <div class="space-y-4 text-body-lg text-pretty">
+      <SplitSection id="what-we-build" title="What we make">
+        <div class="space-y-4 text-title-lg leading-relaxed font-normal text-pretty">
           <p>
             <a href="/apps/convertit/" class="text-link">Convertit</a> converts audio and video on Android and is free.{' '}
             <a href="/apps/convertit-pro/" class="text-link">Convertit Pro</a> adds video compression that keeps HDR,
@@ -64,16 +69,15 @@ const iconLink =
             are discontinued, and you can still read about them on the <a href="/apps/" class="text-link">Apps page</a>.
           </p>
         </div>
-      </section>
+      </SplitSection>
 
-      <section aria-labelledby="license" class={section}>
-        <h2 id="license" class={sectionTitle}>Open source</h2>
+      <SplitSection id="license" title="Open source">
         <div>
-          <p class="text-body-lg text-pretty">
+          <p class="text-title-lg leading-relaxed font-normal text-pretty">
             OpenLoader and this website are open source under {site.license.name}. Our libraries and tools are also
             published on GitHub.
           </p>
-          <ul class="mt-7 flex flex-wrap justify-center gap-2">
+          <ul class="mt-7 flex flex-wrap gap-2">
             <li><Chip href="/open-source/" variant="filled">Browse repositories</Chip></li>
             <li>
               <Chip href={site.github}>
@@ -85,34 +89,36 @@ const iconLink =
             </li>
           </ul>
         </div>
-      </section>
-      <section aria-labelledby="team" class="flex flex-col gap-5">
-        <h2 id="team" class={sectionTitle}>Team</h2>
-        <ul class="grid gap-3 sm:gap-4 lg:grid-cols-3">
+      </SplitSection>
+      <section aria-labelledby="team" class="flex flex-col gap-8 sm:gap-12">
+        <h2 id="team" class="font-display text-section lg:px-6">Team</h2>
+        <ul class="tiles max-sm:-mx-2 lg:grid-cols-2">
           {
-            team.map((member) => (
-              <li class="flex items-start gap-4 rounded-xl bg-surface-container p-6 lg:flex-col">
+            team.map((member, i) => (
+              <li class="flex items-start gap-6 p-6 max-sm:flex-col sm:p-10 lg:flex-col">
                 {member.avatar ? (
                   <img
                     src={member.avatar}
                     alt=""
-                    width="56"
-                    height="56"
+                    width="160"
+                    height="160"
                     loading="lazy"
-                    class="size-14 flex-none rounded-full bg-surface-container-highest"
+                    style={shapeMask(portraits[i % portraits.length])}
+                    class="size-36 flex-none bg-surface-container-highest sm:size-40"
                   />
                 ) : (
                   <span
                     aria-hidden="true"
-                    class="grid size-14 flex-none place-items-center rounded-full bg-primary-container font-display text-title-lg text-on-primary-container"
+                    style={shapeMask(portraits[i % portraits.length])}
+                    class="grid size-36 flex-none place-items-center bg-primary-container font-display text-display-lg text-on-primary-container sm:size-40"
                   >
                     {member.name.charAt(0)}
                   </span>
                 )}
                 <div class="min-w-0">
-                  <h3 class="font-display text-title-lg">{member.name}</h3>
-                  <p class="text-body-md text-on-surface-variant">{member.role}</p>
-                  {member.bio && <p class="mt-2 text-body-md">{member.bio}</p>}
+                  <h3 class="font-display text-headline-lg font-bold">{member.name}</h3>
+                  <p class="text-title-md text-on-surface-variant">{member.role}</p>
+                  {member.bio && <p class="mt-3 text-body-lg">{member.bio}</p>}
                   {(member.github || member.website) && (
                     <ul class="mt-3 -ml-3 flex items-center gap-1 text-on-surface-variant">
                       {member.github && (
@@ -154,9 +160,8 @@ const iconLink =
         </ul>
       </section>
 
-      <section aria-labelledby="company" class={section}>
-        <h2 id="company" class={sectionTitle}>Company</h2>
-        <div class="text-center text-body-lg text-pretty">
+      <SplitSection id="company" title="Company">
+        <div class="text-title-lg leading-relaxed font-normal text-pretty">
           <address class="not-italic">
             {site.company.name}<br />
             {site.company.office}
@@ -167,7 +172,7 @@ const iconLink =
           </p>
           <p class="mt-6"><Chip href="/contact/" icon="send" variant="filled">Contact us</Chip></p>
         </div>
-      </section>
+      </SplitSection>
     </div>
   </div>
 </Base>

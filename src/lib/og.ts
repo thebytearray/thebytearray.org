@@ -13,11 +13,11 @@ const color = (role: string) => tokens.match(new RegExp(`--md-sys-color-${role}:
 
 // Satori reads static woff files, not the variable woff2 the site itself uses.
 const font = (weight: 600 | 800) => ({
-  name: 'Bricolage Grotesque',
+  name: 'Google Sans Flex',
   weight,
   style: 'normal' as const,
   data: readFileSync(
-    join(root, `node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-${weight}-normal.woff`),
+    join(root, `node_modules/@fontsource/google-sans-flex/files/google-sans-flex-latin-${weight}-normal.woff`),
   ),
 });
 const fonts = [font(600), font(800)];
@@ -53,7 +53,7 @@ export async function card({ title, subtitle, iconFile }: CardOptions): Promise<
       padding: '72px 80px',
       backgroundColor: color('surface'),
       color: color('on-surface'),
-      fontFamily: 'Bricolage Grotesque',
+      fontFamily: 'Google Sans Flex',
     },
     [
       // Wrapped in a div: Satori only takes an element out of the flow when

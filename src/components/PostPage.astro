@@ -64,12 +64,10 @@ const socialImage = ownCover ? cover.src : `/og/${post.id}.png`;
       {section.name}
     </a>
 
-    <header class="mt-6 sm:mt-8">
-      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-label-lg text-on-surface-variant">
+    <header class="mt-6 sm:mt-10 lg:relative lg:left-1/2 lg:w-[52rem] lg:-translate-x-1/2">
+      <p class="flex flex-wrap items-center gap-x-5 gap-y-1 text-title-sm text-on-surface-variant">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
-        <span aria-hidden="true" class="size-1 rounded-full bg-outline"></span>
         <span>{readingTime(post.body)} min read</span>
-        <span aria-hidden="true" class="size-1 rounded-full bg-outline"></span>
         <span class="inline-flex items-center gap-1.5">
           {authorMember?.avatar ? (
             <img src={authorMember.avatar} alt="" width="20" height="20" loading="lazy" class="size-5 rounded-full" />
@@ -110,10 +108,10 @@ const socialImage = ownCover ? cover.src : `/og/${post.id}.png`;
         <Image
           src={cover}
           alt={coverAlt ?? ''}
-          widths={[640, 960, 1536]}
-          sizes="(min-width: 48rem) 48rem, 100vw"
+          widths={[640, 960, 1920]}
+          sizes="(min-width: 64rem) 60rem, 100vw"
           loading="eager"
-          class="mt-8 aspect-2/1 w-full rounded-xl-inc rounded-br-md bg-surface-container object-cover sm:mt-10 sm:rounded-2xl sm:rounded-br-md"
+          class="mt-8 aspect-2/1 w-full rounded-(--radius-panel) bg-surface-container object-cover sm:mt-12 lg:relative lg:left-1/2 lg:w-[60rem] lg:max-w-[calc(100vw-3rem)] lg:-translate-x-1/2"
         />
       )
     }
@@ -131,16 +129,17 @@ const socialImage = ownCover ? cover.src : `/og/${post.id}.png`;
       <p class="mx-auto mt-16 max-w-2xl sm:mt-20">
         <a
           href={`/apps/${relatedApp.slug}/`}
-          class="group flex items-center gap-4 rounded-xl bg-surface-container p-6 transition-expressive hover:rounded-2xl hover:bg-surface-container-high"
+          data-scheme={relatedApp.slug}
+          class="panel panel-primary panel-wide group flex items-center gap-5 p-6 transition-expressive hover:rounded-xl sm:p-8"
         >
-          <Image src={relatedApp.icon} alt="" width={96} height={96} loading="lazy" class="size-12 flex-none rounded-[22%]" />
+          <Image src={relatedApp.icon} alt="" width={96} height={96} loading="lazy" class="size-16 flex-none rounded-[28%] sm:size-20" />
           <span class="min-w-0 flex-1">
-            <span class="block text-label-lg text-on-surface-variant">
+            <span class="block text-title-sm">
               {relatedApp.discontinued ? 'The app this post is about' : 'Get the app'}
             </span>
-            <span class="font-display text-title-lg">{relatedApp.name}</span>
+            <span class="font-display text-headline-lg font-bold">{relatedApp.name}</span>
           </span>
-          <Icon name="arrow_forward" class="flex-none text-on-surface-variant transition-expressive group-hover:translate-x-1" />
+          <Icon name="arrow_forward" class="flex-none text-[1.75rem] transition-expressive group-hover:translate-x-1" />
         </a>
       </p>
     )
@@ -155,7 +154,7 @@ const socialImage = ownCover ? cover.src : `/og/${post.id}.png`;
         {older ? (
           <a
             href={postPath(older)}
-            class="group flex flex-col gap-2 rounded-xl bg-surface-container p-6 transition-expressive hover:rounded-2xl hover:bg-surface-container-high"
+            class="group flex flex-col gap-2 rounded-xl bg-surface-container p-6 transition-expressive hover:rounded-2xl hover:bg-secondary-container hover:text-on-secondary-container sm:p-8"
           >
             <span class="inline-flex items-center gap-2 text-label-lg text-on-surface-variant">
               <Icon name="arrow_back" class="text-[1rem] transition-expressive group-hover:-translate-x-1" />

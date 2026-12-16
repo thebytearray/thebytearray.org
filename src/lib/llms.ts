@@ -35,7 +35,7 @@ function appStatus(app: App): string {
   if (app.paid) {
     const prices = getPrices(app).map(formatPrice);
     return prices.length > 0
-      ? `Paid, one-time purchase on Google Play (${prices.join(', ')}; the price depends on the country).`
+      ? `Paid, one-time purchase on Google Play (${prices.join(', ')}, the same in every region).`
       : 'Paid, one-time purchase on Google Play.';
   }
   return 'Free on Google Play, no ads.';
