@@ -1,0 +1,25 @@
+---
+import type { App } from '../data/apps';
+import { Image } from 'astro:assets';
+import tuttoandroid from '../assets/press/tuttoandroid.png';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+---
+
+{
+  app.featuredIn && (
+    <a
+      href={app.featuredIn.url}
+      target="_blank"
+      rel="noopener"
+      class="flex h-15 w-fit flex-col justify-center gap-1 rounded-[9px] border-[1.5px] border-[#d4d4d4] bg-[#fff] px-4 text-[#1f1f1f]"
+    >
+      <span class="text-xs leading-none">Featured on</span>
+      <Image src={tuttoandroid} alt={app.featuredIn.name} width={139} height={24} densities={[1, 2, 3]} />
+    </a>
+  )
+}

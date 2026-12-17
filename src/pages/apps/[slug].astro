@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import AlternativeToBadge from '../../components/AlternativeToBadge.astro';
+import FeaturedBadge from '../../components/FeaturedBadge.astro';
 import AppTabs from '../../components/AppTabs.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
@@ -185,7 +186,10 @@ const sectionTitle = 'font-display text-section text-balance lg:px-6';
           )
         }
       </ul>
-      <AlternativeToBadge app={app} class="mt-6" />
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <AlternativeToBadge app={app} />
+        <FeaturedBadge app={app} />
+      </div>
       </div>
 
       <!-- Two screens from the app, rising from the bottom edge of the panel. -->

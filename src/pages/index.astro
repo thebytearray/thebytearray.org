@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import AlternativeToBadge from '../components/AlternativeToBadge.astro';
+import FeaturedBadge from '../components/FeaturedBadge.astro';
 import AppPanel from '../components/AppPanel.astro';
 import Button from '../components/Button.astro';
 import HeroStage from '../components/HeroStage.astro';
@@ -59,7 +60,10 @@ const reasons = [
         </Button>
         <Button href="/apps/compare/" variant="tonal" size="lg" class="max-sm:w-full">Compare Free and Pro</Button>
       </div>
-      <AlternativeToBadge app={convertit} class="mt-8" />
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <AlternativeToBadge app={convertit} />
+        <FeaturedBadge app={convertit} />
+      </div>
     </div>
     <div class="px-4 pb-4 lg:px-8 lg:pb-0">
       <HeroStage />
