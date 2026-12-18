@@ -186,9 +186,11 @@ const sectionTitle = 'font-display text-section text-balance lg:px-6';
           )
         }
       </ul>
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <AlternativeToBadge app={app} />
-        <FeaturedBadge app={app} />
+      <div class="mt-6 @container">
+        <div class="grid max-w-[22.75rem] grid-cols-2 gap-3 @3xl:max-w-[47rem] @3xl:grid-cols-4">
+          <AlternativeToBadge app={app} />
+          <FeaturedBadge app={app} />
+        </div>
       </div>
       </div>
 

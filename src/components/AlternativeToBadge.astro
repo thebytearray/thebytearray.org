@@ -11,12 +11,13 @@ const { app, class: className } = Astro.props;
 
 {
   app.alternativeToUrl && (
-    <a href={app.alternativeToUrl} target="_blank" rel="noopener" class:list={['block w-fit', className]}>
+    <a href={app.alternativeToUrl} target="_blank" rel="noopener" class:list={['block rounded-[9px]', className]}>
       <img
         src="https://alternativeto.net/static/badges/badge-compact-light.svg"
         alt={`${app.name} | AlternativeTo`}
         width="176"
         height="60"
+        class="block h-auto w-full"
       />
     </a>
   )

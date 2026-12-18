@@ -12,14 +12,93 @@ const { app } = Astro.props;
 
 {
   app.featuredIn && (
-    <a
-      href={app.featuredIn.url}
-      target="_blank"
-      rel="noopener"
-      class="flex h-15 w-fit flex-col justify-center gap-1 rounded-[9px] border-[1.5px] border-[#d4d4d4] bg-[#fff] px-4 text-[#1f1f1f]"
-    >
-      <span class="text-xs leading-none">Featured on</span>
-      <Image src={tuttoandroid} alt={app.featuredIn.name} width={139} height={24} densities={[1, 2, 3]} />
-    </a>
+    <ul class="contents">
+      {app.featuredIn.map((entry) => (
+        <li class="contents">
+          <a href={entry.url} target="_blank" rel="noopener" aria-label={`Featured on ${entry.name}`} class="press-card">
+            <span class="press-card-face">
+              <span class="press-card-label">Featured on</span>
+              {entry.logo === 'tuttoandroid' ? (
+                <Image src={tuttoandroid} alt="" width={139} height={24} densities={[1, 2, 3]} class="press-card-logo" />
+              ) : (
+                <span class="press-card-name">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#f00" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z" />
+                    <path fill="#fff" d="m9.6 15.6 6.2-3.6-6.2-3.6z" />
+                  </svg>
+                  <span>{entry.name.replace(' on YouTube', '')}</span>
+                </span>
+              )}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }
+
+<style>
+  /* Each card is the AlternativeTo badge's twin: the same 244:83 box, and every
+     measure inside it is a share of the card's width (cqw), so the card scales
+     as one piece exactly like that SVG does and its text can never wrap or
+     spill, from a 320px phone up. At the full 176px width 1cqw is 1.76px. */
+  .press-card {
+    display: block;
+    aspect-ratio: 244 / 83;
+    container-type: inline-size;
+    border-radius: 9px;
+    color: #1f1f1f;
+  }
+
+  .press-card-face {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.6cqw;
+    overflow: hidden;
+    padding-inline: 8cqw;
+    border: 0.82cqw solid #d4d4d4;
+    border-radius: 4.9cqw;
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+
+  .press-card:hover .press-card-face {
+    border-color: #1f1f1f;
+  }
+
+  .press-card-label {
+    font-size: 6.8cqw;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .press-card-logo {
+    width: 76cqw;
+    height: auto;
+  }
+
+  .press-card-name {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 3.2cqw;
+    font-size: 8cqw;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .press-card-name svg {
+    width: 12cqw;
+    height: 12cqw;
+    flex: none;
+  }
+
+  .press-card-name span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
